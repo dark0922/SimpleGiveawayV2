@@ -1,70 +1,125 @@
-# Simple Giveaway V2
+# 🎡 Simple Giveaway V2
 
-By **dark0922**
+**By dark0922** · Paper 26.2 · Java + Bedrock (Geyser/Floodgate)
 
-Wheel-spin giveaways for Paper 26.2 (Java + Bedrock through Geyser/Floodgate). A host starts a giveaway,
-players enter, entries close, and a wheel of player heads spins and lands on the winner. Prizes are
-manual: the wheel only picks the winner, and the host hands over the prize.
+A wheel-spin giveaway plugin for Minecraft servers. A host starts a giveaway and players enter. When
+entries close, a giant wheel of player heads spins in the sky and lands on the winner.
 
-## Install
+The wheel only picks the winner. Prizes are handed over by the host, so the plugin works with any
+item, rank or custom plugin reward.
 
-1. Stop the server.
-2. Remove the V1 jar from `plugins/`. V1 and V2 can't run together because they share commands.
-3. Add `SimpleGiveaway-2.0.0.jar` and start the server.
+---
 
-If a V1 `config.yml` is still in `plugins/SimpleGiveaway/`, V2 moves it to `config-v1-backup-<date>.yml`
-and creates a fresh one.
+## ✨ Features
 
-## Build
+**The wheel**
+- A wheel of real player heads that floats in the sky where everyone can see it
+- Grows with the number of entries, and adds a second ring (spinning the other way) for big giveaways
+- A long spin with heartbeat sounds and ticks that slow down as the wheel slows
+- The winner is picked first, so the animation is always fair
 
-GitHub Actions builds the jar on every push (Actions tab > latest run > Artifacts > SimpleGiveaway).
-To build locally, run `gradle build` (Java 25). The jar ends up in `build/libs/`.
+**Center pieces and beams**
+- A spinning center piece: gold, diamond, beacon or emerald block, or one of 5 mob heads
+- Mob heads are rarer (20%): Warden, Blaze, Enderman, Villager and Elder Guardian
+- Each mob head fires its own beam (sonic booms, fire charges, ender particles and more) in a random style
+- Blocks fire a random beam from a library of 100+
+- Beams hop between heads, then lock onto the winner
 
-## Commands
+**Winner moment**
+- 15 winner announcement styles (Royal, Rainbow, Fire, Ice, Small Caps and more)
+- A title screen for everyone who entered
+- Hearts and a happy villager sound for the winner; a sad wolf and thunder for everyone else
+- A firework show that never damages anyone
 
-| Command | Who | What it does |
+**Smart and safe**
+- Live action bar HUD showing entries, locked and spinning
+- Entries close automatically after 2 minutes, even if the host goes offline
+- A server restart or crash cancels the giveaway cleanly and tells staff and players afterward
+- The wheel can't be hit, broken or unloaded mid-spin, and only one wheel can run at a time
+- Spam guard on enter/leave, and a reload that rejects broken config files
+- Bedrock players fully supported
+
+**Staff tools**
+- Test spins with fake players that only you can see (`/gtest 50 warden`)
+- Giveaway history log
+- Optional Discord winner announcements by webhook
+- Paged, clickable `/giveaway help` that only shows commands you're allowed to use
+
+---
+
+## 🎮 How a Giveaway Works
+
+1. **Start:** the host runs `/gstart 32 Diamonds`.
+2. **Enter:** players type `/genter` or click **[Click to Enter]** in chat.
+3. **Close:** the host runs `/gclose`, or it closes automatically. A 3-2-1 countdown gives late players a last chance.
+4. **Spin:** entries lock and the wheel appears and spins.
+5. **Win:** the beam locks onto the winner, the announcement plays, and the host hands over the prize.
+
+---
+
+## 📜 Commands
+
+| Command | Description | Permission |
 | --- | --- | --- |
-| `/genter`, `/gleave`, `/gstatus` | everyone | enter, leave, check |
-| `/gstart [prize]` | host | start a giveaway (the prize is only a label) |
-| `/gclose` | host / manager | 3-2-1 countdown, lock, spin |
-| `/gcancel` | host / manager | cancel (before entries lock) |
-| `/gremove <player>` | host / manager | remove someone before entries lock |
-| `/gtest [entries] [beam or center]` | test | the real sequence with fake entries, only you see it (e.g. `/gtest 50 warden`) |
-| `/giveaway beam [name]`, `/giveaway block [name]` | test | force a beam or center piece until the next reload |
-| `/giveaway history [n]` | admin / manager | recent giveaways |
-| `/giveaway reload` | admin | reload all files (blocked while a giveaway runs; broken files are rejected) |
-| `/giveaway discord test` | admin | send a test message to the webhook |
+| `/genter` | Enter the current giveaway | `giveaway.enter` |
+| `/gleave` | Leave the giveaway | `giveaway.enter` |
+| `/gstatus` | See the giveaway's status | `giveaway.enter` |
+| `/gstart [prize]` | Start a giveaway | `giveaway.host` |
+| `/gclose` | Countdown, lock entries and spin | `giveaway.host` |
+| `/gcancel` | Cancel before entries lock | `giveaway.host` |
+| `/gremove <player>` | Remove a player before entries lock | `giveaway.host` |
+| `/giveaway history [amount]` | Recent giveaways and winners | `giveaway.manager` |
+| `/gtest [entries] [beam/center]` | Test spin only you can see | `giveaway.test` |
+| `/giveaway beam [name]` | Force a beam | `giveaway.test` |
+| `/giveaway block [name]` | Force a center piece and see the odds | `giveaway.test` |
+| `/giveaway reload` | Reload all config files | `giveaway.admin` |
+| `/giveaway discord test` | Send a Discord test message | `giveaway.admin` |
+| `/giveaway help [page]` | Show commands | everyone |
 
-## Permissions
+## 🔑 Permissions
 
-`giveaway.enter` (default everyone), `giveaway.host`, `giveaway.manager` (close or cancel any giveaway,
-but never withdraw or replace the host), `giveaway.test`, `giveaway.admin`.
+| Permission | Who | Default |
+| --- | --- | --- |
+| `giveaway.enter` | Enter and leave giveaways | Everyone |
+| `giveaway.host` | Start giveaways and run your own | OP |
+| `giveaway.manager` | Close or cancel any giveaway as a backup (can never replace the host) | OP |
+| `giveaway.test` | Test spins and previews | OP |
+| `giveaway.admin` | Reload, history, Discord (includes test) | OP |
 
-## Files
+---
 
-- `config.yml`: timings, wheel layout, center pieces and odds, effects, Discord
-- `messages.yml`: every chat and HUD message
-- `sounds.yml`: every sound (any Minecraft sound, volume, pitch)
-- `announcements.yml`: winner announcement styles (random, fixed or rotate)
-- `history.log`: one line per giveaway
-- `active.yml` / `pending.yml`: restart and crash handling (don't edit these)
+## 📦 Installation
 
-## How it is built
+1. Download `SimpleGiveaway-2.0.0.jar`.
+2. Stop your server and put the jar in your `plugins` folder.
+3. Start the server. The console shows `Simple Giveaway 2.0.0 by dark0922 ready.`
 
-Each job has its own manager. The wheel only animates and never makes decisions.
+**Coming from V1?** Remove the V1 jar first, since the two can't run together. Your old `config.yml`
+is backed up automatically and a fresh V2 config is created.
 
-| Package | Classes |
+**Requirements:** Paper 26.2 or newer. Geyser and Floodgate are optional (for Bedrock players).
+
+---
+
+## ⚙️ Configuration
+
+Each file covers one part of the plugin, and missing settings are added automatically after updates.
+
+| File | What's in it |
 | --- | --- |
-| `core` | `SessionManager` (single source of truth for the phase), `Session`, `Phase`, `LockManager` (one wheel at a time), `TimerManager`, `SequenceManager` (start, close, lock, spin, finish, cancel, test) |
-| `players` | `EntryManager` (enter/leave, spam guard), `RoleManager` |
-| `wheel` | `Wheel`, `WheelLayout` (growing wheel and second ring), `HeadManager`, `CenterPieceManager` (weighted random), `BeamStyles` (library), `MobBeams` (hard-locked mob beams), `StylePainter`, `ChunkKeeper` |
-| `effects` | `SoundManager`, `EffectsManager` (win/lose particles and fireworks) |
-| `display` | `Messages`, `HudManager`, `Announcer` (styles), `SmallCaps` |
-| `data` | `ConfigManager` (auto-update and reload safeguard), `AbortManager` (restart/crash), `HistoryManager`, `DebugLog` |
-| `integrations` | `DiscordManager` (webhook) |
-| `listeners` | `ConnectionListener`, `ProtectionListener` |
-| `api` | `GiveawayEvents` (Start, Enter, Leave, Lock, Spin, Win) |
+| `config.yml` | Timings, wheel size, center pieces and their odds, effects, Discord |
+| `messages.yml` | Every chat message, the HUD and the help menu |
+| `sounds.yml` | Every sound (any Minecraft sound, with volume and pitch) |
+| `announcements.yml` | The 15 winner announcement styles |
 
-## Author
+**Bedrock note:** mob heads use custom skins. To show them to Bedrock players, add the textures to
+Geyser's custom skulls config. Otherwise Bedrock players see a plain head.
 
-Created by dark0922. Copyright (c) 2026 dark0922. All rights reserved.
+---
+
+## 📄 License
+
+Copyright © 2026 dark0922. All Rights Reserved.
+
+Free to download and use on your server. The source code is public to read, but it may not be copied,
+modified, redistributed or claimed as your own without permission. See [LICENSE](LICENSE).
