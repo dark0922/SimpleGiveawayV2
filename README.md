@@ -102,7 +102,7 @@ entries close, a giant wheel of player heads spins in the sky and lands on the w
 | `/giveaway beam [name]` | Force a beam |
 | `/giveaway block [name]` | Force a center piece and see the odds |
 
-**Win & Lose Effects** (`giveaway.admin`)
+**Giveaway Utilities** (`giveaway.admin`): win/lose sound, particle, effect and fireworks
 
 | Command | Description |
 | --- | --- |

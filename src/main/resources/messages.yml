@@ -119,6 +119,7 @@ usage: "<prefix><gray>Usage: <aqua><usage>"
 # click: run = runs the command when clicked, suggest = fills it into chat so you can finish typing it.
 # In "line", %action% and %fill% are filled in from each command below.
 help-menu:
+  version: 3                      # don't change: lets updates refresh this menu with new commands
   per-page: 7
   header: "<dark_gray><strikethrough>        </strikethrough></dark_gray> <aqua><bold>Giveaway Help</bold></aqua> <gray>(<page>/<pages>)</gray> <dark_gray><strikethrough>        </strikethrough>"
   section: "<yellow><bold><name></bold>"
@@ -136,7 +137,7 @@ help-menu:
     host: "Host"
     manager: "Manager"
     test: "Testing"
-    effects: "Win & Lose Effects"
+    effects: "Giveaway Utilities"
     admin: "Admin"
   commands:
     # Player
@@ -154,7 +155,7 @@ help-menu:
     - {section: test, usage: "/gtest [entries] [beam/center]", fill: "/gtest 10", click: suggest, description: "Test spin, only you see it"}
     - {section: test, usage: "/giveaway beam [name]", fill: "/giveaway beam ", click: suggest, description: "Force a beam (or random)"}
     - {section: test, usage: "/giveaway block [name]", fill: "/giveaway block ", click: suggest, description: "Force a center piece, see the odds"}
-    # Win & Lose Effects
+    # Giveaway Utilities (win/lose sound, particle, effect, fireworks)
     - {section: effects, usage: "/giveaway toggles", click: run, description: "See what's enabled and disabled"}
     - {section: effects, usage: "/giveaway enable [option]", fill: "/giveaway enable ", click: suggest, description: "Turn a sound, particle, effect or fireworks on"}
     - {section: effects, usage: "/giveaway disable [option]", fill: "/giveaway disable ", click: suggest, description: "Turn a sound, particle, effect or fireworks off"}

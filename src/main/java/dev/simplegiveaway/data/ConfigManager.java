@@ -126,7 +126,8 @@ public final class ConfigManager {
         if (in != null) {
             YamlConfiguration defaults = YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
             yaml.setDefaults(defaults);
-            if (fillMissing(yaml, defaults)) {
+            boolean refreshed = refreshHelpMenu(name, yaml, defaults, notes);
+            if (fillMissing(yaml, defaults) || refreshed) {
                 try {
                     yaml.save(file);
                     notes.add("Added missing settings to " + name);
@@ -136,6 +137,28 @@ public final class ConfigManager {
             }
         }
         return yaml;
+    }
+
+    /**
+     * The help menu's command list is one list, so new commands can't be "added as missing settings".
+     * When the jar's help-menu.version is newer, the whole help-menu section is replaced with the new one.
+     */
+    private static boolean refreshHelpMenu(String name, YamlConfiguration yaml, YamlConfiguration defaults, List<String> notes) {
+        if (!name.equals("messages.yml")) {
+            return false;
+        }
+        int newest = defaults.getInt("help-menu.version", 0);
+        if (yaml.getInt("help-menu.version", 0) >= newest) {
+            return false;
+        }
+        yaml.set("help-menu", null);
+        for (String key : defaults.getKeys(true)) {
+            if (key.startsWith("help-menu.") && !defaults.isConfigurationSection(key)) {
+                yaml.set(key, defaults.get(key));
+            }
+        }
+        notes.add("Updated the /giveaway help menu in messages.yml with the new commands");
+        return true;
     }
 
     private static boolean fillMissing(FileConfiguration target, Configuration defaults) {
