@@ -1,5 +1,7 @@
 # Simple Giveaway V2
 
+By **dark0922**
+
 Wheel-spin giveaways for Paper 26.2 (Java + Bedrock through Geyser/Floodgate). A host starts a giveaway,
 players enter, entries close, and a wheel of player heads spins and lands on the winner. Prizes are
 manual: the wheel only picks the winner, and the host hands over the prize.
@@ -62,3 +64,7 @@ Each job has its own manager. The wheel only animates and never makes decisions.
 | `integrations` | `DiscordManager` (webhook) |
 | `listeners` | `ConnectionListener`, `ProtectionListener` |
 | `api` | `GiveawayEvents` (Start, Enter, Leave, Lock, Spin, Win) |
+
+## Author
+
+Created by dark0922. Copyright (c) 2026 dark0922. All rights reserved.

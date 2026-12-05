@@ -1,3 +1,9 @@
+/*
+ * Simple Giveaway V2
+ * Author: dark0922
+ * https://github.com/dark0922/SimpleGiveawayV2
+ * Copyright (c) 2026 dark0922. All rights reserved.
+ */
 package dev.simplegiveaway;
 
 import dev.simplegiveaway.command.GiveawayCommand;
@@ -99,7 +105,7 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new ConnectionListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ProtectionListener(this), this);
 
-        getLogger().info("Simple Giveaway " + getPluginMeta().getVersion() + " ready. Center pieces: "
+        getLogger().info("Simple Giveaway " + getPluginMeta().getVersion() + " by dark0922 ready. Center pieces: "
                 + String.join(", ", centerPieces.keys()) + " | " + BeamStyles.count() + " library beams | "
                 + announcer.styleNames().size() + " announcement styles");
     }

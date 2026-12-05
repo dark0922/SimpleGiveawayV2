@@ -1,4 +1,5 @@
 # Simple Giveaway V2 - messages.yml
+# Author: dark0922 - https://github.com/dark0922/SimpleGiveawayV2
 # MiniMessage format: https://docs.advntr.dev/minimessage/format.html
 # Set any message to "" to turn it off. Placeholders like <count> are filled in automatically.
 # Colors: gray brackets/labels, aqua Giveaway + commands, green success, red cancelled/errors, gold winner + prize.

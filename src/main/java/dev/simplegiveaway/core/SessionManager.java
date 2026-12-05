@@ -1,3 +1,9 @@
+/*
+ * Simple Giveaway V2
+ * Author: dark0922
+ * https://github.com/dark0922/SimpleGiveawayV2
+ * Copyright (c) 2026 dark0922. All rights reserved.
+ */
 package dev.simplegiveaway.core;
 
 import dev.simplegiveaway.SimpleGiveawayPlugin;

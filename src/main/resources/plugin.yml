@@ -3,6 +3,8 @@ version: ${version}
 main: dev.simplegiveaway.SimpleGiveawayPlugin
 api-version: '26.2'
 description: Wheel-spin giveaways with player heads. The wheel picks the winner; the host hands over the prize.
+author: dark0922
+website: https://github.com/dark0922/SimpleGiveawayV2
 softdepend: [floodgate, Geyser-Spigot]
 
 commands:

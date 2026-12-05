@@ -1,4 +1,5 @@
 # Simple Giveaway V2 - config.yml
+# Author: dark0922 - https://github.com/dark0922/SimpleGiveawayV2
 # Messages are in messages.yml, sounds in sounds.yml, winner announcement styles in announcements.yml.
 # Missing settings are added automatically on startup, so you never need to delete this file after an update.
 # Don't change config-version.

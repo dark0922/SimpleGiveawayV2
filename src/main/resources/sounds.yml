@@ -1,4 +1,5 @@
 # Simple Giveaway V2 - sounds.yml
+# Author: dark0922 - https://github.com/dark0922/SimpleGiveawayV2
 # Any Minecraft sound name (e.g. entity.player.levelup). Set sound to "" to turn one off.
 # Sound list: https://minecraft.wiki/w/Sounds.json  (use the dotted names)
 enabled: true

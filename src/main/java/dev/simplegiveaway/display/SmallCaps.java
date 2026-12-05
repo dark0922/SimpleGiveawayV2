@@ -1,3 +1,9 @@
+/*
+ * Simple Giveaway V2
+ * Author: dark0922
+ * https://github.com/dark0922/SimpleGiveawayV2
+ * Copyright (c) 2026 dark0922. All rights reserved.
+ */
 package dev.simplegiveaway.display;
 
 /** Turns "Steve" into "ꜱᴛᴇᴠᴇ" for the small-caps announcement style. Digits and symbols stay as they are. */

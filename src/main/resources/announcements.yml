@@ -1,4 +1,5 @@
 # Simple Giveaway V2 - announcements.yml
+# Author: dark0922 - https://github.com/dark0922/SimpleGiveawayV2
 # The winner message always says the same thing (who won, and the prize) but shows in one of these styles.
 # mode: random (new style each giveaway), fixed (always fixed-style), rotate (goes through the list in order)
 # Placeholders: <winner>, <prize>, and small-caps versions <winner_sc>, <prize_sc>
