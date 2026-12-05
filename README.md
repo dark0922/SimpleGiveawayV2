@@ -1,12 +1,20 @@
+<div align="center">
+
 # 🎡 Simple Giveaway V2
 
-**By dark0922** · Paper 26.2 · Java + Bedrock (Geyser/Floodgate)
+**A manual giveaway plugin for Paper with a spinning wheel of player heads.**
+
+![Version](https://img.shields.io/badge/Version-2.0.0-purple) ![Paper](https://img.shields.io/badge/Paper-26.2-blue) ![Java](https://img.shields.io/badge/Java-25-orange) ![Bedrock](https://img.shields.io/badge/Bedrock-supported-green) ![Author](https://img.shields.io/badge/By-dark0922-lightgrey)
+
+</div>
+
+---
 
 A wheel-spin giveaway plugin for Minecraft servers. A host starts a giveaway and players enter. When
 entries close, a giant wheel of player heads spins in the sky and lands on the winner.
 
-The wheel only picks the winner. Prizes are handed over by the host, so the plugin works with any
-item, rank or custom plugin reward.
+> **The plugin never touches items.** The wheel only picks the winner. The host hands over the prize, so
+> it works with any item, rank or custom plugin reward.
 
 ---
 
@@ -85,6 +93,7 @@ item, rank or custom plugin reward.
 | `giveaway.manager` | Close or cancel any giveaway as a backup (can never replace the host) | OP |
 | `giveaway.test` | Test spins and previews | OP |
 | `giveaway.admin` | Reload, history, Discord (includes test) | OP |
+| `giveaway.*` | All of the above | OP |
 
 ---
 
@@ -97,7 +106,7 @@ item, rank or custom plugin reward.
 **Coming from V1?** Remove the V1 jar first, since the two can't run together. Your old `config.yml`
 is backed up automatically and a fresh V2 config is created.
 
-**Requirements:** Paper 26.2 or newer. Geyser and Floodgate are optional (for Bedrock players).
+**Requirements:** Paper 26.2 or newer and Java 25. Geyser and Floodgate are optional (for Bedrock players).
 
 ---
 
