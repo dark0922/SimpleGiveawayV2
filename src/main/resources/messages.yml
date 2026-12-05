@@ -10,6 +10,7 @@ prefix: "<gray>[<aqua>Giveaway</aqua>]</gray> "
 # ---------------------------------------------------------------- staff / system
 staff:
   system-ready: "<prefix><green>System Ready.</green> <white>Ready for Giveaway!"
+  up-to-date: "<prefix><green>Plugin is up to date</green> <gray>(<current>)"
   in-progress: "<prefix><yellow>Giveaway in progress:</yellow> <white><phase></white><gray>, </gray><white><count></white><gray> entries, host </gray><white><host>"
 
 abort:

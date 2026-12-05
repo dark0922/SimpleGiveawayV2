@@ -49,8 +49,8 @@ public final class ConnectionListener implements Listener {
                     plugin.messages().send(player, "staff.system-ready");
                 }
             }
+            plugin.updates().status(player); // admins: "up to date" or the update link, right under the status
             plugin.sequence().deliverMissedWinner(player);
-            plugin.updates().notify(player);
         }, 40L);
     }
 }

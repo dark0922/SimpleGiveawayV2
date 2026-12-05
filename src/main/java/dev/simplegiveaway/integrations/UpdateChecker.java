@@ -31,6 +31,7 @@ public final class UpdateChecker {
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).build();
     private volatile String latest;      // e.g. "2.0.1", null until a newer version is found
     private volatile String downloadUrl;
+    private volatile boolean upToDate;   // true once a check confirmed this is the latest release
 
     public UpdateChecker(SimpleGiveawayPlugin plugin) {
         this.plugin = plugin;
@@ -78,11 +79,14 @@ public final class UpdateChecker {
             String remote = clean(tag.group(1));
             String current = clean(plugin.getPluginMeta().getVersion());
             if (compare(remote, current) <= 0) {
-                plugin.debug().log("Update check: up to date (" + current + ")");
+                upToDate = true;
+                latest = null;
+                plugin.getLogger().info("Simple Giveaway is up to date (" + current + ")");
                 return;
             }
             Matcher url = URL.matcher(res.body());
             String link = url.find() ? url.group(1) : "https://github.com/" + repo + "/releases/latest";
+            upToDate = false;
             boolean firstTime = latest == null || !latest.equals(remote);
             latest = remote;
             downloadUrl = link;
@@ -97,6 +101,21 @@ public final class UpdateChecker {
             }
         } catch (Exception e) {
             plugin.debug().log("Update check failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * The update line under "System Ready" when an admin joins: "up to date" or the download link.
+     * Nothing if the check hasn't finished yet or there's no release.
+     */
+    public void status(Player p) {
+        if (!enabled() || !plugin.getConfig().getBoolean("update-checker.notify-admins", true) || !plugin.roles().isAdmin(p)) {
+            return;
+        }
+        if (latest != null) {
+            notify(p);
+        } else if (upToDate) {
+            plugin.messages().send(p, "staff.up-to-date", "current", clean(plugin.getPluginMeta().getVersion()));
         }
     }
 
