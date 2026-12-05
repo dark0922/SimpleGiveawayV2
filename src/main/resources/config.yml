@@ -1,0 +1,146 @@
+# Simple Giveaway V2 - config.yml
+# Messages are in messages.yml, sounds in sounds.yml, winner announcement styles in announcements.yml.
+# Missing settings are added automatically on startup, so you never need to delete this file after an update.
+# Don't change config-version.
+config-version: 200
+
+debug: false                      # extra console logging for troubleshooting
+
+settings:
+  minimum-entries: 2              # a real giveaway needs at least this many entries to spin
+  auto-close-minutes: 2           # entries close by themselves after this long, even if the host is offline (0 = never)
+  auto-cancel-minutes: 120        # only used when auto-close is 0: cancels a forgotten giveaway
+  countdown-seconds: 3            # /gclose: 3-2-1 countdown, entries stay open during it
+  countdown-interval-ticks: 20    # time between countdown numbers (20 ticks = 1 second)
+  lock-delay-ticks: 30            # pause between "entries locked" and the wheel appearing
+  spin-seconds: 10                # how long the wheel spins
+  despawn-delay-seconds: 6        # how long the wheel stays after it lands
+  enter-leave-cooldown-seconds: 3 # spam guard between /genter and /gleave (0 = off)
+  max-prize-length: 64
+  bedrock-prefix: "."             # Floodgate name prefix, removed from names in announcements
+
+staff:
+  login-status: true              # staff get "System Ready" (or the running giveaway's status) when they log in
+
+hud:
+  enabled: true                   # action bar above the hotbar for entrants
+  show-host: true                 # the host sees the auto-close countdown
+
+wheel:
+  distance: 12.0                  # blocks in front of whoever closes the giveaway (grows with the wheel)
+  height: 1.0                     # extra blocks the wheel floats above the ground
+  turns: 4                        # full turns before it lands
+  head-size: 0.55                 # head size as a share of the gap between heads
+  head-offset: 1.72               # tweak if heads sit too high or low on the ring
+  pointer: GOLD_BLOCK             # marker above the top slot (single ring only); empty = none
+  bedrock-skins: true             # try to show Bedrock players' skins (Steve head if not found)
+  center-size: 0.45               # size of the center piece compared with the base radius
+  beam: random                    # library beam for block center pieces: random or a beam name
+  layout:
+    base-radius: 7.0              # 2-20 heads: one ring at this radius
+    single-ring-max: 20
+    grow-max: 40                  # 21-40 heads: one ring growing up to max-radius
+    max-radius: 12.0
+    inner-radius: 8.0             # 41+ heads: outer ring holds 40, inner ring the rest
+    inner-spins-opposite: true
+    min-slots: 12                 # with few entries, heads repeat so the wheel looks full
+    max-heads: 80                 # more entries than this: a random sample is shown (always including the winner)
+
+# The piece in the middle of the wheel, picked completely at random each spin.
+# weight = how likely it is. Blocks 20 each (80% total), mob heads 4 each (20% total).
+# Blocks fire a random library beam. Mob heads only ever use their own beam (hard lock).
+# Mob heads are custom-textured player heads (no real mobs). texture = textures.minecraft.net hash, URL or base64.
+# Bedrock players see a plain head unless the texture is added to Geyser's custom skulls config.
+center-pieces:
+  gold_block:
+    block: GOLD_BLOCK
+    weight: 20
+    hop-sound: entity.guardian.attack
+    lock-sound: block.beacon.power_select
+  diamond_block:
+    block: DIAMOND_BLOCK
+    weight: 20
+    hop-sound: entity.guardian.attack
+    lock-sound: block.beacon.power_select
+  beacon:
+    block: BEACON
+    weight: 20
+    hop-sound: entity.guardian.attack
+    lock-sound: block.beacon.power_select
+  emerald_block:
+    block: EMERALD_BLOCK
+    weight: 20
+    hop-sound: entity.guardian.attack
+    lock-sound: block.beacon.power_select
+  warden_head:
+    mob: warden
+    weight: 4
+    texture: cf6481c7c435c34f21dff1043a4c7034c445a383a5435fa1f2a503a348afd62f
+    hop-sound: entity.warden.sonic_charge
+    lock-sound: entity.warden.sonic_boom
+  blaze_head:
+    mob: blaze
+    weight: 4
+    texture: 3d2a5b4b109bd788edba0171d0aab8a55305ac2f56184df70a319cd488a36c3e
+    hop-sound: entity.blaze.shoot
+    lock-sound: entity.blaze.shoot
+  enderman_head:
+    mob: enderman
+    weight: 4
+    texture: 9689c200980e4c54adcfbbdad492c1d2edbd92366aabf89724ed19930cb5b6e2
+    hop-sound: entity.enderman.ambient
+    lock-sound: entity.enderman.teleport
+  villager_head:
+    mob: villager
+    weight: 4
+    texture: a36e9841794a37eb99524925668b47a62b5cb72e096a9f8f95e106804ae13e1b
+    hop-sound: entity.villager.ambient
+    lock-sound: entity.villager.trade
+  elder_guardian_head:
+    mob: elder_guardian
+    weight: 4
+    texture: 8df4fec3aa34ceddb025a42c9fc435a8029b062598b325322ba3cb5e5f351c1f
+    hop-sound: entity.guardian.attack
+    lock-sound: entity.elder_guardian.curse
+
+effects:
+  title: true                     # winner title screen for participants and the host
+  fireworks: true                 # firework show around the wheel (everyone sees it, never damages)
+  firework-count: 12
+  beam-seconds: 2                 # beam stays on the winner this long after landing (0 = no beams)
+  beam-lock-progress: 0.8         # the beam stops hopping and locks on the winner at 80% of the spin
+  performance-mode: false         # fewer particles for weaker servers
+  win-lose:                       # particles on participants when the wheel lands (sounds are in sounds.yml)
+    win:
+      enabled: true
+      particle: HEART
+      amount: 6
+      seconds: 3
+    lose:
+      enabled: true
+      particle: SMOKE
+      amount: 4
+      seconds: 2
+
+history:
+  enabled: true                   # history.log + /giveaway history
+
+# Discord announcements through a webhook. Off until an admin sets it up:
+# 1. Discord channel settings > Integrations > Webhooks > New Webhook > Copy Webhook URL
+# 2. Paste it below, set enabled: true, then /giveaway reload
+# 3. Check it with /giveaway discord test
+discord:
+  enabled: false
+  webhook-url: ""
+  username: "Giveaway"
+  send:
+    started: true
+    closed: true
+    winner: true
+    cancelled: true
+  messages:
+    started: "🎉 **{host}** started a giveaway for **{prize}**! Type /genter in game to join."
+    closed: "🔒 Entries are locked with **{count}** entries. Spinning the wheel..."
+    winner: "🏆 **{winner}** won **{prize}**! ({count} entries)"
+    cancelled: "❌ The giveaway was cancelled ({reason})."
+    test: "✅ Simple Giveaway test message: the webhook works!"

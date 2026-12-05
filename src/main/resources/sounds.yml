@@ -1,0 +1,43 @@
+# Simple Giveaway V2 - sounds.yml
+# Any Minecraft sound name (e.g. entity.player.levelup). Set sound to "" to turn one off.
+# Sound list: https://minecraft.wiki/w/Sounds.json  (use the dotted names)
+enabled: true
+
+sounds:
+  enter:            # the player who just entered
+    sound: entity.player.levelup
+    volume: 1.0
+    pitch: 1.0
+  countdown-tick:   # each 3-2-1 number (pitch rises each tick)
+    sound: block.note_block.hat
+    volume: 1.0
+    pitch: 1.0
+  lock:             # entries locked
+    sound: entity.villager.trade
+    volume: 1.0
+    pitch: 1.0
+  spin-tick:        # each head passing the top; slows down with the wheel
+    sound: block.note_block.hat
+    volume: 0.6
+    pitch: 1.0
+  spin-ambience:    # ominous layer that repeats for the whole spin
+    sound: entity.warden.heartbeat
+    volume: 1.0
+    pitch: 0.8
+    interval-ticks: 24
+  win:              # the winner
+    sound: entity.villager.celebrate
+    volume: 1.0
+    pitch: 1.0
+  lose:             # everyone else who entered
+    sound: entity.wolf.whine
+    volume: 1.0
+    pitch: 1.0
+  lose-extra:       # played with the lose sound (sound only: no real lightning)
+    sound: entity.lightning_bolt.thunder
+    volume: 0.4
+    pitch: 1.2
+  host-fanfare:     # the host, when the winner is announced
+    sound: ui.toast.challenge_complete
+    volume: 1.0
+    pitch: 1.0

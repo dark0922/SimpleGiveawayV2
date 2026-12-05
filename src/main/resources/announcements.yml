@@ -1,0 +1,77 @@
+# Simple Giveaway V2 - announcements.yml
+# The winner message always says the same thing (who won, and the prize) but shows in one of these styles.
+# mode: random (new style each giveaway), fixed (always fixed-style), rotate (goes through the list in order)
+# Placeholders: <winner>, <prize>, and small-caps versions <winner_sc>, <prize_sc>
+# <prize> becomes no-prize-text when the giveaway has no prize label.
+# chat = lines sent to everyone, title/subtitle = the title screen for participants and the host.
+# Bedrock shows only the 16 basic colors, so gradients and hex colors are rounded to the closest one.
+mode: random
+fixed-style: classic
+no-prize-text: "the giveaway"
+
+styles:
+  classic:
+    chat: ["<prefix><gold>🎉 Congrats <bold><winner></bold>! <winner> won <prize>!"]
+    title: "<gold><bold><winner></bold>"
+    subtitle: "<gray>won <yellow><prize>"
+  royal:
+    chat:
+      - "<gradient:#FFD700:#FFF2A0>✦── ♛ WINNER ♛ ──✦</gradient>"
+      - "<gradient:#FFD700:#FFF2A0><bold><winner></bold> won <prize>!</gradient>"
+    title: "<gradient:#FFD700:#FFF2A0>♛ <bold><winner></bold> ♛</gradient>"
+    subtitle: "<yellow>won <prize>"
+  rainbow:
+    chat: ["<prefix><rainbow>★ <winner> won <prize>! ★</rainbow>"]
+    title: "<rainbow><bold><winner></bold></rainbow>"
+    subtitle: "<rainbow>won <prize>!</rainbow>"
+  small_caps:
+    chat: ["<prefix><aqua>✧ ᴄᴏɴɢʀᴀᴛꜱ <bold><winner_sc></bold> ✧ <white>ᴡᴏɴ <prize_sc>"]
+    title: "<aqua>✧ <winner_sc> ✧"
+    subtitle: "<white>ᴡᴏɴ <prize_sc>"
+  fire:
+    chat: ["<prefix><gradient:#FF3B00:#FFD000>🔥 <bold><winner></bold> takes the prize: <prize>! 🔥</gradient>"]
+    title: "<gradient:#FF3B00:#FFD000>🔥 <bold><winner></bold> 🔥</gradient>"
+    subtitle: "<gold>takes <prize>"
+  ice:
+    chat: ["<prefix><gradient:#9FE8FF:#FFFFFF>❄ <bold><winner></bold> won <prize>! ❄</gradient>"]
+    title: "<gradient:#9FE8FF:#FFFFFF>❄ <bold><winner></bold> ❄</gradient>"
+    subtitle: "<aqua>won <prize>"
+  banner:
+    chat:
+      - "<gold><strikethrough>                                        </strikethrough>"
+      - "<yellow>         🏆 <bold><winner></bold> won <prize>! 🏆"
+      - "<gold><strikethrough>                                        </strikethrough>"
+    title: "<gold>🏆 <bold><winner></bold> 🏆"
+    subtitle: "<yellow>won <prize>"
+  neon:
+    chat: ["<prefix><gradient:#FF00E5:#00F0FF>⚡ <bold><winner></bold> won <prize>! ⚡</gradient>"]
+    title: "<gradient:#FF00E5:#00F0FF><bold><winner></bold></gradient>"
+    subtitle: "<light_purple>won <prize>"
+  emerald:
+    chat: ["<prefix><gradient:#00E676:#B9FFD9>❖ <bold><winner></bold> won <prize>! ❖</gradient>"]
+    title: "<green>❖ <bold><winner></bold> ❖"
+    subtitle: "<gray>won <green><prize>"
+  royal_purple:
+    chat: ["<prefix><gradient:#7A3CFF:#FFD700>👑 All hail <bold><winner></bold>, winner of <prize>! 👑</gradient>"]
+    title: "<gradient:#7A3CFF:#FFD700>👑 <bold><winner></bold></gradient>"
+    subtitle: "<light_purple>winner of <prize>"
+  stars:
+    chat: ["<prefix><yellow>☆ ☆ ☆ <gold><bold><winner></bold></gold> won <gold><prize></gold>! ☆ ☆ ☆"]
+    title: "<yellow>☆ <gold><bold><winner></bold></gold> ☆"
+    subtitle: "<gray>won <gold><prize>"
+  ocean:
+    chat: ["<prefix><gradient:#00C2FF:#0047FF>🌊 <bold><winner></bold> won <prize>! 🌊</gradient>"]
+    title: "<gradient:#00C2FF:#0047FF><bold><winner></bold></gradient>"
+    subtitle: "<aqua>won <prize>"
+  sunset:
+    chat: ["<prefix><gradient:#FF5E3A:#FFCF40>☀ <bold><winner></bold> won <prize>! ☀</gradient>"]
+    title: "<gradient:#FF5E3A:#FFCF40>☀ <bold><winner></bold> ☀</gradient>"
+    subtitle: "<gold>won <prize>"
+  void:
+    chat: ["<prefix><gradient:#8A2BE2:#E0B0FF>✶ The void chose <bold><winner></bold>: <prize>! ✶</gradient>"]
+    title: "<dark_purple>✶ <bold><winner></bold> ✶"
+    subtitle: "<light_purple>won <prize>"
+  minimal:
+    chat: ["<prefix><white><bold><winner></bold></white><gray> won </gray><white><prize></white>"]
+    title: "<white><bold><winner></bold>"
+    subtitle: "<gray>won <white><prize>"

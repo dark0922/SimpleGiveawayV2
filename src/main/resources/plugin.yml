@@ -1,0 +1,55 @@
+name: SimpleGiveaway
+version: ${version}
+main: dev.simplegiveaway.SimpleGiveawayPlugin
+api-version: '26.2'
+description: Wheel-spin giveaways with player heads. The wheel picks the winner; the host hands over the prize.
+softdepend: [floodgate, Geyser-Spigot]
+
+commands:
+  giveaway:
+    description: Giveaway commands
+    usage: /giveaway help
+  gstart:
+    description: Start a giveaway (optional prize text)
+    usage: /gstart [prize]
+  genter:
+    description: Enter the current giveaway
+    usage: /genter
+  gleave:
+    description: Leave the current giveaway
+    usage: /gleave
+    aliases: [gwithdraw]
+  gstatus:
+    description: Show the current giveaway
+    usage: /gstatus
+  gclose:
+    description: Close entries and spin the wheel
+    usage: /gclose
+  gcancel:
+    description: Cancel the current giveaway
+    usage: /gcancel
+  gtest:
+    description: Test spin with fake entries (only you see it)
+    usage: /gtest [entries] [beam or center piece]
+  gremove:
+    description: Remove a player from the giveaway
+    usage: /gremove <player>
+
+permissions:
+  giveaway.enter:
+    description: Enter, leave and check giveaways
+    default: true
+  giveaway.host:
+    description: Start giveaways and close or cancel your own
+    default: op
+  giveaway.manager:
+    description: Close or cancel any giveaway (backup). Can never withdraw or replace the host.
+    default: op
+  giveaway.test:
+    description: Test spins and beam / center piece previews
+    default: op
+  giveaway.admin:
+    description: Reload, history, Discord test (includes test)
+    default: op
+    children:
+      giveaway.test: true

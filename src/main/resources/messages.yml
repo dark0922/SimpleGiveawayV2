@@ -1,0 +1,109 @@
+# Simple Giveaway V2 - messages.yml
+# MiniMessage format: https://docs.advntr.dev/minimessage/format.html
+# Set any message to "" to turn it off. Placeholders like <count> are filled in automatically.
+# Colors: gray brackets/labels, aqua Giveaway + commands, green success, red cancelled/errors, gold winner + prize.
+# Winner announcements live in announcements.yml.
+
+prefix: "<gray>[<aqua>Giveaway</aqua>]</gray> "
+
+# ---------------------------------------------------------------- staff / system
+staff:
+  system-ready: "<prefix><green>System Ready.</green> <white>Ready for Giveaway!"
+  in-progress: "<prefix><yellow>Giveaway in progress:</yellow> <white><phase></white><gray>, </gray><white><count></white><gray> entries, host </gray><white><host>"
+
+abort:
+  staff-headline: "<prefix><red>⚠ The last giveaway was cancelled."
+  staff-reason: "<gray>  Reason: <white><reason>"
+  staff-details: "<gray>  Prize: <white><prize></white> | Host: <white><host></white> | Entries: <white><count>"
+  staff-details-noprize: "<gray>  Host: <white><host></white> | Entries: <white><count>"
+  staff-footer: "<gray>  No winner was picked. Use <click:suggest_command:'/gstart '><hover:show_text:'<gray>Click to start a new giveaway'><aqua>/gstart</aqua></hover></click> to run a new one."
+  reason-restart: "Server restarted"
+  reason-crash: "Server crashed"
+  player: "<prefix><red>The last giveaway was cancelled due to a server restart."
+
+# ---------------------------------------------------------------- start / enter / leave
+start: "<prefix><yellow>A giveaway for <gold><prize></gold> has started! Type <click:run_command:/genter><hover:show_text:'<gray>Click to enter'><aqua>/genter</aqua></hover></click> or <click:run_command:/genter><hover:show_text:'<gray>Click to enter'><green>[Click to Enter]</green></hover></click>"
+start-noprize: "<prefix><yellow>A giveaway has started! Type <click:run_command:/genter><hover:show_text:'<gray>Click to enter'><aqua>/genter</aqua></hover></click> or <click:run_command:/genter><hover:show_text:'<gray>Click to enter'><green>[Click to Enter]</green></hover></click>"
+entered: "<prefix><green>You have entered the giveaway!"
+left: "<prefix><yellow>You have left the giveaway."
+already-entered: "<prefix><red>You're already in this giveaway."
+not-entered: "<prefix><red>You haven't entered this giveaway."
+host-cannot-enter: "<prefix><red>You're hosting this giveaway, so you can't enter it."
+entries-locked: "<prefix><red>Entries are locked. Good luck next time!"
+no-giveaway: "<prefix><red>There's no giveaway running right now."
+already-running: "<prefix><red>A giveaway is already running. Close or cancel it first."
+slow-down: "<prefix><red>Slow down! Try again in <seconds>s."
+auto-close-warning: "<prefix><yellow>Entries auto-close in 30 seconds."
+
+# ---------------------------------------------------------------- closing / spinning
+closing: "<prefix><yellow>Entries are closing! Type <click:run_command:/genter><aqua>/genter</aqua></click> now to get in."
+countdown: "<prefix><yellow>Entries closing in <gold><seconds></gold>..."
+locked: "<prefix><green>All entries are locked! Good luck!"
+spinning: "<prefix><gold><bold>Spinning the wheel NOW!</bold>"
+not-enough: "<prefix><red>Not enough entries yet (<count>/<min>). The giveaway stays open."
+lock-failed: "<prefix><red>Not enough entries left (<count>/<min>). Entries are open again."
+wheel-busy: "<prefix><red>A wheel is already spinning. Wait for it to finish."
+too-late: "<prefix><red>It's too late to do that."
+
+# ---------------------------------------------------------------- winner (the announcement itself is in announcements.yml)
+host-note: "<prefix><gray><gold><winner></gold> won. Hand them the prize."
+winner-offline: "<prefix><red><winner> won but is offline.</red> <gray>Hold the prize or start a new giveaway with <click:suggest_command:'/gstart '><aqua>/gstart</aqua></click>."
+host-missed-winner: "<prefix><yellow><winner> won the previous giveaway."
+
+# ---------------------------------------------------------------- cancelled
+cancelled-min: "<prefix><red>Giveaway cancelled: not enough entries (<count>/<min>)."
+cancelled-by: "<prefix><red>Giveaway cancelled by <player>."
+cancelled-auto: "<prefix><red>The giveaway was cancelled because it ran too long."
+
+# ---------------------------------------------------------------- staff tools
+removed: "<prefix><yellow>Removed <player> from the giveaway."
+unknown-player: "<prefix><red><player> isn't in this giveaway."
+status: "<prefix><gray>Phase: <white><phase></white> | Host: <white><host></white> | Prize: <white><prize></white> | Entries: <white><count>"
+status-entries: "<prefix><gray>Entrants: <white><names>"
+
+# ---------------------------------------------------------------- test spins
+test-started: "<prefix><gray>Test spin with <white><count></white> fake entries (<white><forced></white>). Only you see it."
+test-busy: "<prefix><red>A test spin is already running. Wait for it to finish."
+test-report: "<prefix><gray><report>"
+test-winner: "<prefix><gray>Test winner: <white><winner></white> (a fake player, nothing to hand out)."
+test-effects: "<prefix><gray>Previewing the win effect, then the lose effect on you."
+test-cancelled: "<prefix><red>Test spin cancelled."
+beam-list: "<prefix><gray>Beam: <aqua><current></aqua> (<count> library beams). Use <aqua>/giveaway beam <name></aqua> or <aqua>random</aqua>. Tab shows them."
+beam-unknown: "<prefix><red>Unknown beam '<beam>'. Press Tab after /giveaway beam to browse them."
+beam-set: "<prefix><green>Beam set to <aqua><beam></aqua> until the next restart or reload."
+block-list: "<prefix><gray>Center piece: <aqua><current></aqua>. Odds: <white><blocks>"
+block-unknown: "<prefix><red>Unknown center piece '<block>'. Options: <white><blocks>"
+block-set: "<prefix><green>Center piece set to <aqua><block></aqua> until the next restart or reload."
+
+# ---------------------------------------------------------------- admin
+reloaded: "<prefix><green>Config reloaded."
+reload-blocked: "<prefix><red>Can't reload while a giveaway is running or a wheel is spinning."
+reload-failed: "<prefix><red>Reload cancelled: <error>. Your last working settings are still active."
+reload-warning: "<prefix><yellow><warning>"
+history-header: "<prefix><gray>Last <white><count></white> giveaways:"
+history-line: "<gray> <white><time></white> <aqua><result></aqua> | <white><prize></white> | host <white><host></white> | <white><count></white> entries | <gold><outcome>"
+history-empty: "<prefix><gray>No giveaways recorded yet."
+discord-not-set: "<prefix><red>No Discord webhook set. Paste one into config.yml (discord.webhook-url), then /giveaway reload."
+discord-test-sent: "<prefix><green>Discord test message sent."
+discord-test-failed: "<prefix><red>Discord test failed. Check the webhook link in config."
+
+# ---------------------------------------------------------------- general
+no-permission: "<prefix><red>You don't have permission to do that."
+players-only: "<prefix><red>Only players can use that."
+unknown-command: "<prefix><red>Unknown command. Try <aqua>/giveaway help</aqua>."
+usage: "<prefix><gray>Usage: <aqua><usage>"
+
+help:
+  header: "<prefix><gold>Giveaway commands"
+  player: "<aqua>/genter</aqua><gray> enter | <aqua>/gleave</aqua><gray> leave | <aqua>/gstatus</aqua><gray> status"
+  host: "<aqua>/gstart [prize]</aqua><gray> start | <aqua>/gclose</aqua><gray> lock + spin | <aqua>/gcancel</aqua><gray> cancel | <aqua>/gremove <player>"
+  test: "<aqua>/gtest [entries] [beam/center]</aqua><gray> test spin | <aqua>/giveaway beam</aqua><gray> | <aqua>/giveaway block"
+  admin: "<aqua>/giveaway history</aqua><gray> | <aqua>/giveaway reload</aqua><gray> | <aqua>/giveaway discord test"
+
+# ---------------------------------------------------------------- action bar HUD
+hud:
+  open: "<aqua>Giveaway</aqua> <dark_gray>|</dark_gray> <gray>Entries</gray> <gold><count></gold>"
+  host-open: "<aqua>Giveaway</aqua> <dark_gray>|</dark_gray> <gray>Entries</gray> <gold><count></gold> <dark_gray>|</dark_gray> <yellow>Auto-spin in <time></yellow>"
+  closing: "<aqua>Giveaway</aqua> <dark_gray>|</dark_gray> <red>Closing in <seconds></red> <dark_gray>|</dark_gray> <gray>Entries</gray> <gold><count></gold>"
+  locked: "<aqua>Giveaway</aqua> <dark_gray>|</dark_gray> <red>Locked</red>"
+  spinning: "<aqua>Giveaway</aqua> <dark_gray>|</dark_gray> <gold>Spinning Wheel!</gold>"
