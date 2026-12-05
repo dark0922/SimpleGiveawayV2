@@ -33,7 +33,6 @@ wheel:
   turns: 4                        # full turns before it lands
   head-size: 0.55                 # head size as a share of the gap between heads
   head-offset: 1.72               # tweak if heads sit too high or low on the ring
-  pointer: GOLD_BLOCK             # marker above the top slot (single ring only); empty = none
   bedrock-skins: true             # try to show Bedrock players' skins (Steve head if not found)
   center-size: 0.45               # size of the center piece compared with the base radius
   beam: random                    # library beam for block center pieces: random or a beam name
@@ -119,7 +118,6 @@ effects:
   title: true                     # winner title screen for participants and the host
   firework-count: 12
   beam-seconds: 2                 # beam stays on the winner this long after landing (0 = no beams)
-  beam-lock-progress: 0.8         # the beam stops hopping and locks on the winner at 80% of the spin
   performance-mode: false         # fewer particles for weaker servers
   # The winning sequence: when the winner is announced, the sound plays and the particle and Minecraft
   # effect start on every participant. All of them stop at the same moment, this many seconds later.

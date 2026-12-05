@@ -108,8 +108,10 @@ entries close, a giant wheel of player heads spins in the sky and lands on the w
 | --- | --- |
 | `/giveaway toggles` | See what's enabled and disabled |
 | `/giveaway enable <option>` | Turn on `win-sound`, `lose-sound`, `win-particle`, `lose-particle`, `win-effects`, `lose-effects` or `fireworks` |
-| `/giveaway disable <option>` | Turn one of those off (stops right away if a winning sequence is running) |
+| `/giveaway disable <option>` | Turn one of those off |
 | `/giveaway set <option> <value> [level]` | Pick the win/lose sound, particle or Minecraft effect (one of each) |
+
+Enable, disable and set are locked while a giveaway, test or wheel is active.
 
 **Admin** (`giveaway.admin`)
 

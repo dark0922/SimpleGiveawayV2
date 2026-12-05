@@ -85,6 +85,7 @@ toggle-enabled: "<prefix><white><feature></white> <green>Enabled</green><gray>. 
 toggle-disabled: "<prefix><white><feature></white> <red>Disabled</red><gray>. Saved."
 toggle-unknown: "<prefix><red>Unknown feature '<feature>'. Options: <white><features>"
 toggle-list: "<prefix>%toggles%"
+settings-locked: "<prefix><red>You can't change giveaway settings while a giveaway or wheel is active. Try again when it's finished."
 set-done: "<prefix><white><setting></white> <gray>set to</gray> <aqua><value></aqua><gray>. Saved."
 set-current: "<prefix><white><setting></white> <gray>is</gray> <aqua><value></aqua><gray>. Change it with /giveaway set <setting> <value>."
 set-invalid: "<prefix><red>'<value>' isn't a valid <setting>. Press Tab to see the options."

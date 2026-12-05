@@ -21,6 +21,7 @@ import java.util.List;
  *   /giveaway enable|disable <option>          win-sound, lose-sound, win-particle, lose-particle,
  *                                              win-effects, lose-effects, fireworks
  *   /giveaway set <option> <value> [level]     pick the sound, particle or effect
+ * enable / disable / set are hard-locked while a giveaway, test or wheel is active.
  * Every change fires GiveawayEvents.SettingChange, which the SettingsListener handles.
  */
 final class EffectsCommands {
@@ -39,12 +40,12 @@ final class EffectsCommands {
                 }
             }
             case "enable", "disable" -> {
-                if (allowed(sender)) {
+                if (allowed(sender) && unlocked(sender)) {
                     toggle(sender, sub.equals("enable"), args);
                 }
             }
             case "set" -> {
-                if (allowed(sender)) {
+                if (allowed(sender) && unlocked(sender)) {
                     set(sender, args);
                 }
             }
@@ -61,6 +62,18 @@ final class EffectsCommands {
         }
         plugin.messages().send(sender, "no-permission");
         return false;
+    }
+
+    /**
+     * Hard lock: settings can only change when no wheel is active. Blocked from the moment a giveaway or
+     * test starts until the wheel is gone and the winning sequence has ended. /giveaway toggles still works.
+     */
+    private boolean unlocked(CommandSender sender) {
+        if (plugin.sessions().running() || plugin.locks().busy() || plugin.winSequence().running()) {
+            plugin.messages().send(sender, "settings-locked");
+            return false;
+        }
+        return true;
     }
 
     private void showToggles(CommandSender sender) {

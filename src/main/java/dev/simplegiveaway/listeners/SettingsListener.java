@@ -8,7 +8,6 @@ package dev.simplegiveaway.listeners;
 
 import dev.simplegiveaway.SimpleGiveawayPlugin;
 import dev.simplegiveaway.api.GiveawayEvents;
-import dev.simplegiveaway.effects.ToggleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,7 +17,7 @@ import org.bukkit.event.Listener;
  * Reacts to every win/lose setting change (enable, disable, set):
  *  - logs it to the console
  *  - tells the other online admins who changed what
- *  - if something is disabled while a winning sequence is running, that part stops right away
+ * (Changes are hard-locked while a wheel is active, so they always apply to the next giveaway.)
  */
 public final class SettingsListener implements Listener {
     private final SimpleGiveawayPlugin plugin;
@@ -38,11 +37,5 @@ public final class SettingsListener implements Listener {
             }
         }
 
-        if ("disabled".equals(event.value()) && plugin.winSequence().running()) {
-            ToggleManager.Feature feature = ToggleManager.Feature.parse(event.setting());
-            if (feature != null) {
-                plugin.winSequence().stop(feature);
-            }
-        }
     }
 }

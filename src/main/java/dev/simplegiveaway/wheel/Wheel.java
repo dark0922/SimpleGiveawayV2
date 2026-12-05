@@ -8,7 +8,6 @@ package dev.simplegiveaway.wheel;
 
 import dev.simplegiveaway.SimpleGiveawayPlugin;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.SoundCategory;
 import org.bukkit.World;
@@ -29,7 +28,8 @@ import java.util.function.Supplier;
 
 /**
  * The wheel itself: one or two vertical rings of heads with the center piece in the middle. It makes no
- * decisions - the winner is picked before it is built, and it only animates the landing.
+ * decisions - the winner is picked before it is built. The wheel stops at a random angle, the beam hops
+ * between random heads while it spins, then locks onto the winner wherever it ended up.
  *
  * Every piece is an invisible, invulnerable, non-persistent marker armor stand tagged with
  * WHEEL_TAG (armor stands show reliably for Bedrock players). Non-persistent means nothing is ever saved
@@ -171,15 +171,6 @@ public final class Wheel {
             stands.add(spawnStand(standSpot(s), heads.get(s), headScale[ringOf(s)]));
         }
         FileConfiguration cfg = plugin.configs().config();
-        String pointerName = cfg.getString("wheel.pointer", "GOLD_BLOCK");
-        Material pointer = pointerName == null || pointerName.isBlank() ? null : Material.matchMaterial(pointerName);
-        if (pointer != null && pointer.isItem() && rings.size() == 1) {
-            double s = headScale[0];
-            Location loc = center.clone().add(0, rings.get(0).radius() + 0.35 + 0.6 * s, 0);
-            loc.setY(loc.getY() - headOffset[0]);
-            loc.setYaw(yaw);
-            extras.add(spawnStand(loc, new ItemStack(pointer), s));
-        }
         if (piece != null && centerItem != null) {
             double base = cfg.getDouble("wheel.layout.base-radius", 7.0);
             double size = base * cfg.getDouble("wheel.center-size", 0.45) * piece.scale();
@@ -206,24 +197,18 @@ public final class Wheel {
     }
 
     /**
-     * Spins for totalTicks, easing out so the winning head stops at the top of its ring. The beam hops
-     * between random heads, then locks onto the winner near the end.
+     * Spins for totalTicks, easing out to a stop at a random angle (the winner can be anywhere on the
+     * wheel). The whole time, the beam hops between random heads; when the wheel stops it picks the
+     * winner and locks on (see hold()).
      */
     public void spin(int totalTicks, Supplier<Collection<Player>> audience, Runnable onLanded) {
         FileConfiguration cfg = plugin.configs().config();
         double twoPi = 2 * Math.PI;
         int turns = Math.max(2, cfg.getInt("wheel.turns", 4));
+        ThreadLocalRandom rnd = ThreadLocalRandom.current();
         for (int r = 0; r < rings.size(); r++) {
-            finalTheta[r] = twoPi * turns;
+            finalTheta[r] = twoPi * turns + rnd.nextDouble(twoPi); // stops at a random angle, not "winner on top"
         }
-        // land the winner on top of its ring
-        WheelLayout.Ring wr = rings.get(winnerRing);
-        int wi = winnerSlot - ringStart[winnerRing];
-        double slotAngle = twoPi * wi / wr.slots();
-        double landing = wr.direction() > 0 ? ((-slotAngle) % twoPi + twoPi) % twoPi : (slotAngle % twoPi + twoPi) % twoPi;
-        finalTheta[winnerRing] = twoPi * turns + landing;
-
-        double lockAt = Math.max(0.3, Math.min(0.95, cfg.getDouble("effects.beam-lock-progress", 0.8)));
         boolean beams = painter != null && centerStand != null;
         boolean spinSounds = true;
         int ambienceEvery = plugin.sounds().interval("spin-ambience", 30);
@@ -253,9 +238,7 @@ public final class Wheel {
                 }
 
                 if (beams) {
-                    if (!locked && progress >= lockAt) {
-                        lockOn(audience);
-                    } else if (!locked && ticks >= nextHop) {
+                    if (ticks >= nextHop) {
                         ThreadLocalRandom random = ThreadLocalRandom.current();
                         int slot;
                         do {

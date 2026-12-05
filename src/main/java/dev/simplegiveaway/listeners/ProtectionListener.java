@@ -20,7 +20,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.persistence.PersistentDataType;
 
 /**
- * Wheel Protection: the wheel's heads, center piece and pointer can't be hit, broken, pushed or
+ * Wheel Protection: the wheel's heads and center piece can't be hit, broken, pushed or
  * have their items taken (creative players included), and giveaway fireworks never hurt anyone.
  */
 public final class ProtectionListener implements Listener {
