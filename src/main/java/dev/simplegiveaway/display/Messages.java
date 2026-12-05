@@ -59,6 +59,17 @@ public final class Messages {
         }
     }
 
+    /** Sends a message that may be a list of lines in messages.yml (one chat line each). */
+    public void sendLines(CommandSender to, String key, String... pairs) {
+        if (plugin.configs().messages().isList(key)) {
+            for (String line : plugin.configs().messages().getStringList(key)) {
+                to.sendMessage(parse(line, pairs));
+            }
+        } else {
+            send(to, key, pairs);
+        }
+    }
+
     public void sendAll(Collection<? extends CommandSender> to, String key, String... pairs) {
         if (!enabled(key)) {
             return;

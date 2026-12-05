@@ -94,12 +94,43 @@ players-only: "<prefix><red>Only players can use that."
 unknown-command: "<prefix><red>Unknown command. Try <aqua>/giveaway help</aqua>."
 usage: "<prefix><gray>Usage: <aqua><usage>"
 
-help:
-  header: "<prefix><gold>Giveaway commands"
-  player: "<aqua>/genter</aqua><gray> enter | <aqua>/gleave</aqua><gray> leave | <aqua>/gstatus</aqua><gray> status"
-  host: "<aqua>/gstart [prize]</aqua><gray> start | <aqua>/gclose</aqua><gray> lock + spin | <aqua>/gcancel</aqua><gray> cancel | <aqua>/gremove <player>"
-  test: "<aqua>/gtest [entries] [beam/center]</aqua><gray> test spin | <aqua>/giveaway beam</aqua><gray> | <aqua>/giveaway block"
-  admin: "<aqua>/giveaway history</aqua><gray> | <aqua>/giveaway reload</aqua><gray> | <aqua>/giveaway discord test"
+# /giveaway help [page]. Each player only sees the sections their permissions allow:
+#   player (everyone), host (giveaway.host), manager (giveaway.manager), test (giveaway.test), admin (giveaway.admin)
+# click: run = runs the command when clicked, suggest = fills it into chat so you can finish typing it.
+# In "line", %action% and %fill% are filled in from each command below.
+help-menu:
+  per-page: 7
+  header: "<dark_gray><strikethrough>        </strikethrough></dark_gray> <aqua><bold>Giveaway Help</bold></aqua> <gray>(<page>/<pages>)</gray> <dark_gray><strikethrough>        </strikethrough>"
+  section: "<yellow><bold><name></bold>"
+  line: " <click:%action%:'%fill%'><hover:show_text:'<gray><hover>'><aqua><usage></aqua></hover></click> <dark_gray>»</dark_gray> <white><desc>"
+  hover-run: "Click to run"
+  hover-suggest: "Click to fill in"
+  nav: "%prev% <dark_gray>|</dark_gray> <gray>Page <white><page></white>/<white><pages></white></gray> <dark_gray>|</dark_gray> %next%"
+  nav-prev: "<click:run_command:'/giveaway help %page%'><hover:show_text:'<gray>Previous page'><aqua><bold>« Prev</bold></aqua></hover></click>"
+  nav-prev-off: "<dark_gray>« Prev"
+  nav-next: "<click:run_command:'/giveaway help %page%'><hover:show_text:'<gray>Next page'><aqua><bold>Next »</bold></aqua></hover></click>"
+  nav-next-off: "<dark_gray>Next »"
+  footer: "<dark_gray><strikethrough>                                        </strikethrough>"
+  sections:
+    player: "Player"
+    host: "Host"
+    manager: "Manager"
+    test: "Testing"
+    admin: "Admin"
+  commands:
+    - {section: player, usage: "/genter", click: run, description: "Enter the current giveaway"}
+    - {section: player, usage: "/gleave", click: run, description: "Leave the giveaway"}
+    - {section: player, usage: "/gstatus", click: run, description: "See the giveaway's status"}
+    - {section: host, usage: "/gstart [prize]", fill: "/gstart ", click: suggest, description: "Start a giveaway (prize is a label)"}
+    - {section: host, usage: "/gclose", click: suggest, description: "Countdown, lock entries, spin"}
+    - {section: host, usage: "/gcancel", click: suggest, description: "Cancel before entries lock"}
+    - {section: host, usage: "/gremove [player]", fill: "/gremove ", click: suggest, description: "Remove someone before entries lock"}
+    - {section: manager, usage: "/giveaway history [amount]", fill: "/giveaway history ", click: suggest, description: "Recent giveaways and winners"}
+    - {section: test, usage: "/gtest [entries] [beam/center]", fill: "/gtest 10", click: suggest, description: "Test spin, only you see it"}
+    - {section: test, usage: "/giveaway beam [name]", fill: "/giveaway beam ", click: suggest, description: "Force a beam (or random)"}
+    - {section: test, usage: "/giveaway block [name]", fill: "/giveaway block ", click: suggest, description: "Force a center piece, see the odds"}
+    - {section: admin, usage: "/giveaway reload", click: suggest, description: "Reload all config files"}
+    - {section: admin, usage: "/giveaway discord test", click: suggest, description: "Send a Discord test message"}
 
 # ---------------------------------------------------------------- action bar HUD
 hud:

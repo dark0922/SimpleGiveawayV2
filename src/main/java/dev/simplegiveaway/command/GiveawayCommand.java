@@ -58,7 +58,17 @@ public final class GiveawayCommand implements TabExecutor {
     private void run(CommandSender sender, String sub, String[] args) {
         RoleManager roles = plugin.roles();
         switch (sub) {
-            case "help" -> help(sender);
+            case "help" -> {
+                int page = 1;
+                if (args.length > 0) {
+                    try {
+                        page = Integer.parseInt(args[0]);
+                    } catch (NumberFormatException ignored) {
+                        // page 1
+                    }
+                }
+                plugin.help().show(sender, page);
+            }
             case "start" -> {
                 Player p = player(sender);
                 if (p == null) {
@@ -226,20 +236,6 @@ public final class GiveawayCommand implements TabExecutor {
         }
     }
 
-    private void help(CommandSender sender) {
-        plugin.messages().send(sender, "help.header");
-        plugin.messages().send(sender, "help.player");
-        if (plugin.roles().canHost(sender)) {
-            plugin.messages().send(sender, "help.host");
-        }
-        if (plugin.roles().canTest(sender)) {
-            plugin.messages().send(sender, "help.test");
-        }
-        if (plugin.roles().isAdmin(sender)) {
-            plugin.messages().send(sender, "help.admin");
-        }
-    }
-
     private Player player(CommandSender sender) {
         if (sender instanceof Player p) {
             return p;
@@ -293,6 +289,13 @@ public final class GiveawayCommand implements TabExecutor {
             case "discord" -> args.length == 2 ? filter(List.of("test"), last, roles.isAdmin(sender)) : List.of();
             case "history" -> args.length == 2 ? filter(List.of("5", "10", "25"), last, true) : List.of();
             case "start" -> args.length == 2 ? List.of("<prize>") : List.of();
+            case "help" -> {
+                List<String> pages = new ArrayList<>();
+                for (int i = 1; i <= plugin.help().pages(sender); i++) {
+                    pages.add(String.valueOf(i));
+                }
+                yield args.length == 2 ? filter(pages, last, true) : List.of();
+            }
             default -> List.of();
         };
     }

@@ -16,6 +16,7 @@ import dev.simplegiveaway.data.ConfigManager;
 import dev.simplegiveaway.data.DebugLog;
 import dev.simplegiveaway.data.HistoryManager;
 import dev.simplegiveaway.display.Announcer;
+import dev.simplegiveaway.display.HelpMenu;
 import dev.simplegiveaway.display.HudManager;
 import dev.simplegiveaway.display.Messages;
 import dev.simplegiveaway.effects.EffectsManager;
@@ -63,6 +64,7 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
     private AbortManager recovery;
     private HistoryManager history;
     private DiscordManager discord;
+    private HelpMenu help;
     private String beamSetting = "random";
 
     @Override
@@ -88,6 +90,7 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
         history = new HistoryManager(this);
         recovery = new AbortManager(this);
         discord = new DiscordManager(this);
+        help = new HelpMenu(this);
         sequence = new SequenceManager(this);
         afterReload();
 
@@ -159,6 +162,7 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
     public AbortManager recovery() { return recovery; }
     public HistoryManager history() { return history; }
     public DiscordManager discord() { return discord; }
+    public HelpMenu help() { return help; }
 
     public String beamSetting() { return beamSetting; }
     public void beamSetting(String value) { this.beamSetting = value; }
