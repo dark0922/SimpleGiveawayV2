@@ -27,9 +27,11 @@ import java.util.stream.Collectors;
  */
 public final class GiveawayCommand implements TabExecutor {
     private final SimpleGiveawayPlugin plugin;
+    private final EffectsCommands effects;
 
     public GiveawayCommand(SimpleGiveawayPlugin plugin) {
         this.plugin = plugin;
+        this.effects = new EffectsCommands(plugin);
     }
 
     @Override
@@ -147,7 +149,11 @@ public final class GiveawayCommand implements TabExecutor {
                     plugin.messages().send(sender, "usage", "usage", "/giveaway discord test");
                 }
             }
-            default -> plugin.messages().send(sender, "unknown-command");
+            default -> {
+                if (!effects.handle(sender, sub, args)) {
+                    plugin.messages().send(sender, "unknown-command");
+                }
+            }
         }
     }
 
@@ -275,7 +281,7 @@ public final class GiveawayCommand implements TabExecutor {
                 subs.add("history");
             }
             if (roles.isAdmin(sender)) {
-                subs.addAll(List.of("reload", "discord"));
+                subs.addAll(List.of("toggles", "enable", "disable", "set", "reload", "discord"));
             }
             return filter(subs, args[0], true);
         }
@@ -296,7 +302,10 @@ public final class GiveawayCommand implements TabExecutor {
                 }
                 yield args.length == 2 ? filter(pages, last, true) : List.of();
             }
-            default -> List.of();
+            default -> {
+                List<String> fx = effects.complete(sender, sub, args);
+                yield fx == null ? List.of() : filter(fx, last, true);
+            }
         };
     }
 

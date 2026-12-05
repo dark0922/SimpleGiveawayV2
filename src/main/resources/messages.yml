@@ -68,6 +68,8 @@ test-busy: "<prefix><red>A test spin is already running. Wait for it to finish."
 test-report: "<prefix><gray><report>"
 test-winner: "<prefix><gray>Test winner: <white><winner></white> (a fake player, nothing to hand out)."
 test-effects: "<prefix><gray>Previewing the win effect, then the lose effect on you."
+# %toggles% = the list built from toggle-label / toggle-state-* below
+test-toggles: "<prefix>%toggles%"
 test-cancelled: "<prefix><red>Test spin cancelled."
 beam-list: "<prefix><gray>Beam: <aqua><current></aqua> (<count> library beams). Use <aqua>/giveaway beam <name></aqua> or <aqua>random</aqua>. Tab shows them."
 beam-unknown: "<prefix><red>Unknown beam '<beam>'. Press Tab after /giveaway beam to browse them."
@@ -78,6 +80,19 @@ block-set: "<prefix><green>Center piece set to <aqua><block></aqua> until the ne
 
 # ---------------------------------------------------------------- admin
 reloaded: "<prefix><green>Config reloaded."
+toggle-enabled: "<prefix><white><feature></white> <green>Enabled</green><gray>. Saved."
+toggle-disabled: "<prefix><white><feature></white> <red>Disabled</red><gray>. Saved."
+toggle-unknown: "<prefix><red>Unknown feature '<feature>'. Options: <white><features>"
+toggle-list: "<prefix>%toggles%"
+set-done: "<prefix><white><setting></white> <gray>set to</gray> <aqua><value></aqua><gray>. Saved."
+set-current: "<prefix><white><setting></white> <gray>is</gray> <aqua><value></aqua><gray>. Change it with /giveaway set <setting> <value>."
+set-invalid: "<prefix><red>'<value>' isn't a valid <setting>. Press Tab to see the options."
+setting-changed-staff: "<prefix><gray><player> changed <white><setting></white> to <aqua><value></aqua>."
+set-unknown: "<prefix><red>Unknown setting '<setting>'. Options: <white><settings>"
+toggle-label: "<gray>%name%: "
+toggle-state-enabled: "<green>Enabled</green>"
+toggle-state-disabled: "<red>Disabled</red>"
+toggle-separator: "<dark_gray>, "
 reload-blocked: "<prefix><red>Can't reload while a giveaway is running or a wheel is spinning."
 reload-failed: "<prefix><red>Reload cancelled: <error>. Your last working settings are still active."
 reload-warning: "<prefix><yellow><warning>"
@@ -87,6 +102,10 @@ history-empty: "<prefix><gray>No giveaways recorded yet."
 discord-not-set: "<prefix><red>No Discord webhook set. Paste one into config.yml (discord.webhook-url), then /giveaway reload."
 discord-test-sent: "<prefix><green>Discord test message sent."
 discord-test-failed: "<prefix><red>Discord test failed. Check the webhook link in config."
+
+# ---------------------------------------------------------------- update checker (admins only)
+# %url% is the release page on GitHub
+update-available: "<prefix><yellow>Update available: <white><current></white> → <green><latest></green></yellow> <click:open_url:'%url%'><hover:show_text:'<gray>Open the download page'><aqua><bold>[Click to download]</bold></aqua></hover></click>"
 
 # ---------------------------------------------------------------- general
 no-permission: "<prefix><red>You don't have permission to do that."
@@ -116,19 +135,30 @@ help-menu:
     host: "Host"
     manager: "Manager"
     test: "Testing"
+    effects: "Win & Lose Effects"
     admin: "Admin"
   commands:
+    # Player
     - {section: player, usage: "/genter", click: run, description: "Enter the current giveaway"}
     - {section: player, usage: "/gleave", click: run, description: "Leave the giveaway"}
     - {section: player, usage: "/gstatus", click: run, description: "See the giveaway's status"}
+    # Host
     - {section: host, usage: "/gstart [prize]", fill: "/gstart ", click: suggest, description: "Start a giveaway (prize is a label)"}
     - {section: host, usage: "/gclose", click: suggest, description: "Countdown, lock entries, spin"}
     - {section: host, usage: "/gcancel", click: suggest, description: "Cancel before entries lock"}
     - {section: host, usage: "/gremove [player]", fill: "/gremove ", click: suggest, description: "Remove someone before entries lock"}
+    # Manager
     - {section: manager, usage: "/giveaway history [amount]", fill: "/giveaway history ", click: suggest, description: "Recent giveaways and winners"}
+    # Testing
     - {section: test, usage: "/gtest [entries] [beam/center]", fill: "/gtest 10", click: suggest, description: "Test spin, only you see it"}
     - {section: test, usage: "/giveaway beam [name]", fill: "/giveaway beam ", click: suggest, description: "Force a beam (or random)"}
     - {section: test, usage: "/giveaway block [name]", fill: "/giveaway block ", click: suggest, description: "Force a center piece, see the odds"}
+    # Win & Lose Effects
+    - {section: effects, usage: "/giveaway toggles", click: run, description: "See what's enabled and disabled"}
+    - {section: effects, usage: "/giveaway enable [option]", fill: "/giveaway enable ", click: suggest, description: "Turn a sound, particle, effect or fireworks on"}
+    - {section: effects, usage: "/giveaway disable [option]", fill: "/giveaway disable ", click: suggest, description: "Turn a sound, particle, effect or fireworks off"}
+    - {section: effects, usage: "/giveaway set [option] [value]", fill: "/giveaway set ", click: suggest, description: "Pick the win/lose sound, particle or effect"}
+    # Admin
     - {section: admin, usage: "/giveaway reload", click: suggest, description: "Reload all config files"}
     - {section: admin, usage: "/giveaway discord test", click: suggest, description: "Send a Discord test message"}
 

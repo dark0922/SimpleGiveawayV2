@@ -26,18 +26,14 @@ sounds:
     volume: 1.0
     pitch: 0.8
     interval-ticks: 24
-  win:              # the winner
+  win:              # the winner (or: /giveaway set win-sound <sound>)
     sound: entity.villager.celebrate
     volume: 1.0
     pitch: 1.0
-  lose:             # everyone else who entered
+  lose:             # everyone else who entered (or: /giveaway set lose-sound <sound>)
     sound: entity.wolf.whine
     volume: 1.0
     pitch: 1.0
-  lose-extra:       # played with the lose sound (sound only: no real lightning)
-    sound: entity.lightning_bolt.thunder
-    volume: 0.4
-    pitch: 1.2
   host-fanfare:     # the host, when the winner is announced
     sound: ui.toast.challenge_complete
     volume: 1.0

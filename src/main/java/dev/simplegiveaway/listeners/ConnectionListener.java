@@ -23,6 +23,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
  *  1. abort notices (staff: full notice; past entrants: one line)
  *  2. staff: "System Ready" or the running giveaway's status
  *  3. a host who was offline when their giveaway ended: who won
+ *  4. admins: a new plugin version is available (update checker)
  */
 public final class ConnectionListener implements Listener {
     private final SimpleGiveawayPlugin plugin;
@@ -49,6 +50,7 @@ public final class ConnectionListener implements Listener {
                 }
             }
             plugin.sequence().deliverMissedWinner(player);
+            plugin.updates().notify(player);
         }, 40L);
     }
 }

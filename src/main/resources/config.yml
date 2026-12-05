@@ -104,27 +104,43 @@ center-pieces:
     hop-sound: entity.guardian.attack
     lock-sound: entity.elder_guardian.curse
 
+# On/off switches. Change them in game with /giveaway enable|disable <name>, or /giveaway toggles to see them.
+# /gtest shows the current settings in its report.
+toggles:
+  win-sound: true                 # the winner's sound
+  lose-sound: true                # everyone else's sound
+  win-particle: true              # the winner's particle
+  lose-particle: true             # everyone else's particle
+  win-effects: true               # the winner's Minecraft effect
+  lose-effects: true              # everyone else's Minecraft effect
+  fireworks: true                 # firework show around the wheel (everyone sees it, never damages)
+
 effects:
   title: true                     # winner title screen for participants and the host
-  fireworks: true                 # firework show around the wheel (everyone sees it, never damages)
   firework-count: 12
   beam-seconds: 2                 # beam stays on the winner this long after landing (0 = no beams)
   beam-lock-progress: 0.8         # the beam stops hopping and locks on the winner at 80% of the spin
   performance-mode: false         # fewer particles for weaker servers
-  win-lose:                       # particles on participants when the wheel lands (sounds are in sounds.yml)
-    win:
-      enabled: true
-      particle: HEART
-      amount: 6
-      seconds: 3
-    lose:
-      enabled: true
-      particle: SMOKE
-      amount: 4
-      seconds: 2
+  # The winning sequence: when the winner is announced, the sound plays and the particle and Minecraft
+  # effect start on every participant. All of them stop at the same moment, this many seconds later.
+  duration-seconds: 4
+  # One particle and one Minecraft effect each. Change in game with /giveaway set <setting> <value>.
+  # Effects are "EFFECT:level" (level 0 = I). Sounds are in sounds.yml (win / lose).
+  win-particle: HEART
+  lose-particle: SMOKE
+  particle-amount: 6
+  win-effect: "GLOWING:0"
+  lose-effect: "DARKNESS:0"
 
 history:
   enabled: true                   # history.log + /giveaway history
+
+# Checks GitHub for a newer release on startup and every 12 hours.
+# Admins (giveaway.admin) get a clickable download link when they join; the console shows it too.
+update-checker:
+  enabled: true
+  notify-admins: true
+  repository: dark0922/SimpleGiveawayV2
 
 # Discord announcements through a webhook. Off until an admin sets it up:
 # 1. Discord channel settings > Integrations > Webhooks > New Webhook > Copy Webhook URL

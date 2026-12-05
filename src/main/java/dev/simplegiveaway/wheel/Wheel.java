@@ -225,6 +225,7 @@ public final class Wheel {
 
         double lockAt = Math.max(0.3, Math.min(0.95, cfg.getDouble("effects.beam-lock-progress", 0.8)));
         boolean beams = painter != null && centerStand != null;
+        boolean spinSounds = true;
         int ambienceEvery = plugin.sounds().interval("spin-ambience", 30);
         double segment = twoPi / Math.max(1, rings.get(0).slots());
 
@@ -270,12 +271,12 @@ public final class Wheel {
 
                 // ticks as heads pass the top (they slow down with the wheel), plus the ominous ambience
                 int seg = (int) Math.floor(theta[0] / segment);
-                if (seg != lastSegment) {
+                if (seg != lastSegment && spinSounds) {
                     lastSegment = seg;
                     float base = plugin.sounds().basePitch("spin-tick");
                     plugin.sounds().playAll(audience.get(), "spin-tick", base * (0.7f + 0.8f * (float) progress));
                 }
-                if ((ticks - 1) % ambienceEvery == 0) {
+                if (spinSounds && (ticks - 1) % ambienceEvery == 0) {
                     plugin.sounds().playAll(audience.get(), "spin-ambience");
                 }
 

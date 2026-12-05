@@ -36,7 +36,7 @@ public final class HelpMenu {
             case "host" -> r.canHost(s);
             case "manager" -> r.isManager(s) || r.isAdmin(s);
             case "test" -> r.canTest(s);
-            case "admin" -> r.isAdmin(s);
+            case "effects", "admin" -> r.isAdmin(s);
             default -> r.isAdmin(s);
         };
     }

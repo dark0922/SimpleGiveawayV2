@@ -13,23 +13,30 @@ import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
+import org.bukkit.Registry;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Win / lose effects on every participant, and the firework show. All cosmetic: fireworks are tagged so
- * they never hurt anyone, and the "lightning" is a sound only.
+ * The firework show around the wheel. Fireworks are tagged so they never hurt anyone.
+ * (Win / lose sounds, particles and effects are run by the WinSequenceManager.)
  */
 public final class EffectsManager {
     private final SimpleGiveawayPlugin plugin;
@@ -44,64 +51,7 @@ public final class EffectsManager {
         return fireworkKey;
     }
 
-    // ------------------------------------------------------------------ win / lose
-
-    /** Winner gets the win effect; every other participant gets the lose effect; the host gets the fanfare. */
-    public void winLose(Collection<Player> participants, UUID winner, Player host) {
-        for (Player p : participants) {
-            boolean won = p.getUniqueId().equals(winner);
-            String path = won ? "win" : "lose";
-            plugin.sounds().play(p, won ? "win" : "lose");
-            if (!won) {
-                plugin.sounds().play(p, "lose-extra");
-            }
-            particles(p, path);
-        }
-        if (host != null && !participants.contains(host)) {
-            plugin.sounds().play(host, "host-fanfare");
-        }
-    }
-
-    /** Preview both effects on one player (used by /giveaway test, whose entrants are fake). */
-    public void previewOn(Player p) {
-        plugin.sounds().play(p, "win");
-        particles(p, "win");
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (p.isOnline()) {
-                plugin.sounds().play(p, "lose");
-                plugin.sounds().play(p, "lose-extra");
-                particles(p, "lose");
-            }
-        }, 50L);
-    }
-
-    private void particles(Player p, String path) {
-        ConfigurationSection s = plugin.configs().config().getConfigurationSection("effects.win-lose." + path);
-        if (s == null || !s.getBoolean("enabled", true)) {
-            return;
-        }
-        Particle particle = particle(s.getString("particle", ""));
-        if (particle == null) {
-            return;
-        }
-        int amount = Math.max(1, s.getInt("amount", 6));
-        int seconds = Math.max(1, s.getInt("seconds", 3));
-        new BukkitRunnable() {
-            int runs = seconds * 4;
-
-            @Override
-            public void run() {
-                if (runs-- <= 0 || !p.isOnline()) {
-                    cancel();
-                    return;
-                }
-                Location at = p.getLocation().add(0, 2.1, 0);
-                p.getWorld().spawnParticle(particle, at, amount, 0.45, 0.35, 0.45, 0.01);
-            }
-        }.runTaskTimer(plugin, 0L, 5L);
-    }
-
-    private static Particle particle(String name) {
+    static Particle particle(String name) {
         if (name == null || name.isBlank()) {
             return null;
         }
@@ -142,7 +92,7 @@ public final class EffectsManager {
 
     /** A staggered show around the wheel at different heights, plus a gold finale. Visible to everyone. */
     public void fireworks(Location where, double radius) {
-        if (!plugin.configs().config().getBoolean("effects.fireworks", true)) {
+        if (!plugin.toggles().on(ToggleManager.Feature.FIREWORKS)) {
             return;
         }
         World world = where.getWorld();

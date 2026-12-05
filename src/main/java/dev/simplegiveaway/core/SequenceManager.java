@@ -279,6 +279,10 @@ public final class SequenceManager {
             plugin.getLogger().info(report);
             if (s.test()) {
                 plugin.messages().sendAll(audience(), "test-report", "report", report);
+                String toggles = plugin.messages().raw("test-toggles").replace("%toggles%", plugin.toggles().summary());
+                for (Player p : audience()) {
+                    p.sendMessage(plugin.messages().parse(toggles));
+                }
                 plugin.messages().sendAll(audience(), "spinning");
             } else {
                 plugin.messages().broadcast("spinning");
@@ -349,11 +353,11 @@ public final class SequenceManager {
             if (tester != null) {
                 plugin.messages().send(tester, "test-winner", "winner", name);
                 plugin.messages().send(tester, "test-effects");
-                plugin.effects().previewOn(tester);
+                plugin.winSequence().preview(tester);
             }
         } else {
             plugin.announcer().announce(name, s.prize(), participants, participants, true);
-            plugin.effects().winLose(onlineEntrants(s), winner.uuid(), host);
+            plugin.winSequence().start(onlineEntrants(s), winner.uuid(), host);
             boolean online = Bukkit.getPlayer(winner.uuid()) != null;
             if (!online) {
                 // only staff are told the winner is offline
@@ -505,6 +509,7 @@ public final class SequenceManager {
             currentWheel.despawn();
             currentWheel = null;
         }
+        plugin.winSequence().endAll();
         plugin.chunks().release();
         plugin.locks().release();
         sessions().end();

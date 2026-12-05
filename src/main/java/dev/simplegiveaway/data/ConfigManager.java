@@ -64,6 +64,14 @@ public final class ConfigManager {
         return announcements;
     }
 
+    public void saveSounds() {
+        try {
+            sounds.save(new File(plugin.getDataFolder(), "sounds.yml"));
+        } catch (IOException e) {
+            plugin.getLogger().warning("Could not save sounds.yml: " + e.getMessage());
+        }
+    }
+
     /** First load at startup. Returns notes for the console. */
     public List<String> loadAll() {
         List<String> notes = new ArrayList<>();

@@ -118,4 +118,24 @@ public final class GiveawayEvents {
         @Override public HandlerList getHandlers() { return HANDLERS; }
         public static HandlerList getHandlerList() { return HANDLERS; }
     }
+
+    /** An admin changed a win/lose setting (enable, disable or set). value = "enabled", "disabled" or the new value. */
+    public static final class SettingChange extends Event {
+        private static final HandlerList HANDLERS = new HandlerList();
+        private final String setting;
+        private final String value;
+        private final String changedBy;
+
+        public SettingChange(String setting, String value, String changedBy) {
+            this.setting = setting;
+            this.value = value;
+            this.changedBy = changedBy;
+        }
+
+        public String setting() { return setting; }
+        public String value() { return value; }
+        public String changedBy() { return changedBy; }
+        @Override public HandlerList getHandlers() { return HANDLERS; }
+        public static HandlerList getHandlerList() { return HANDLERS; }
+    }
 }

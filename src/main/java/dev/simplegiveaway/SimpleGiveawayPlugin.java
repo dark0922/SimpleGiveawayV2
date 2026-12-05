@@ -20,10 +20,15 @@ import dev.simplegiveaway.display.HelpMenu;
 import dev.simplegiveaway.display.HudManager;
 import dev.simplegiveaway.display.Messages;
 import dev.simplegiveaway.effects.EffectsManager;
+import dev.simplegiveaway.effects.SettingsManager;
 import dev.simplegiveaway.effects.SoundManager;
+import dev.simplegiveaway.effects.ToggleManager;
+import dev.simplegiveaway.effects.WinSequenceManager;
 import dev.simplegiveaway.integrations.DiscordManager;
+import dev.simplegiveaway.integrations.UpdateChecker;
 import dev.simplegiveaway.listeners.ConnectionListener;
 import dev.simplegiveaway.listeners.ProtectionListener;
+import dev.simplegiveaway.listeners.SettingsListener;
 import dev.simplegiveaway.players.EntryManager;
 import dev.simplegiveaway.players.RoleManager;
 import dev.simplegiveaway.wheel.BeamStyles;
@@ -65,6 +70,10 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
     private HistoryManager history;
     private DiscordManager discord;
     private HelpMenu help;
+    private UpdateChecker updates;
+    private ToggleManager toggles;
+    private SettingsManager settings;
+    private WinSequenceManager winSequence;
     private String beamSetting = "random";
 
     @Override
@@ -76,6 +85,9 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
         }
         messages = new Messages(this);
         sounds = new SoundManager(this);
+        toggles = new ToggleManager(this);
+        settings = new SettingsManager(this);
+        winSequence = new WinSequenceManager(this);
         roles = new RoleManager(this);
         sessions = new SessionManager(this);
         locks = new LockManager();
@@ -91,6 +103,7 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
         recovery = new AbortManager(this);
         discord = new DiscordManager(this);
         help = new HelpMenu(this);
+        updates = new UpdateChecker(this);
         sequence = new SequenceManager(this);
         afterReload();
 
@@ -107,6 +120,8 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
         }
         Bukkit.getPluginManager().registerEvents(new ConnectionListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ProtectionListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new SettingsListener(this), this);
+        updates.start();
 
         getLogger().info("Simple Giveaway " + getPluginMeta().getVersion() + " by dark0922 ready. Center pieces: "
                 + String.join(", ", centerPieces.keys()) + " | " + BeamStyles.count() + " library beams | "
@@ -163,6 +178,10 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
     public HistoryManager history() { return history; }
     public DiscordManager discord() { return discord; }
     public HelpMenu help() { return help; }
+    public UpdateChecker updates() { return updates; }
+    public ToggleManager toggles() { return toggles; }
+    public SettingsManager settings() { return settings; }
+    public WinSequenceManager winSequence() { return winSequence; }
 
     public String beamSetting() { return beamSetting; }
     public void beamSetting(String value) { this.beamSetting = value; }
