@@ -38,6 +38,15 @@ commands:
     usage: /gremove <player>
 
 permissions:
+  giveaway.*:
+    description: All giveaway permissions
+    default: op
+    children:
+      giveaway.enter: true
+      giveaway.host: true
+      giveaway.manager: true
+      giveaway.test: true
+      giveaway.admin: true
   giveaway.enter:
     description: Enter, leave and check giveaways
     default: true
