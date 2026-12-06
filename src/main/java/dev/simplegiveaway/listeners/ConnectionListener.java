@@ -45,11 +45,12 @@ public final class ConnectionListener implements Listener {
                 if (s != null && !s.test()) {
                     plugin.messages().send(player, "staff.in-progress", "phase", plugin.sessions().phase().label(),
                             "count", String.valueOf(s.count()), "host", s.hostName());
-                } else {
+                    plugin.updates().status(player);
+                } else if (!plugin.updates().status(player)) {
+                    // admins get one line from the update checker; everyone else (or before the check) gets this
                     plugin.messages().send(player, "staff.system-ready");
                 }
             }
-            plugin.updates().status(player); // admins: "up to date" or the update link, right under the status
             plugin.sequence().deliverMissedWinner(player);
         }, 40L);
     }

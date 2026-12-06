@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * On/off switches for the wheel and player effects. Changed with /giveaway enable|disable <feature>,
- * saved to config.yml (toggles:) so they survive restarts, and shown in every /gtest report.
+ * On/off switches for the wheel features. Changed in the /giveaway settings menu (lime dye = on,
+ * red dye = off) and saved to config.yml (toggles:) so they survive restarts.
  */
 public final class ToggleManager {
     public enum Feature {
@@ -83,18 +83,13 @@ public final class ToggleManager {
         return out;
     }
 
-    /**
-     * "Win Sound: Enabled, Lose Sound: Disabled, ..." as MiniMessage for the /gtest report and
-     * /giveaway toggles. Enabled is lime, Disabled is light red (set in messages.yml).
-     */
-    public String summary() {
-        String on = plugin.messages().raw("toggle-state-enabled");
-        String off = plugin.messages().raw("toggle-state-disabled");
-        String label = plugin.messages().raw("toggle-label");
-        List<String> parts = new ArrayList<>();
+    /** One line per feature ("Win Sound: Enabled") in MiniMessage, for the [Settings] hover in /gtest. */
+    public String hoverList() {
+        List<String> lines = new ArrayList<>();
         for (Feature f : Feature.values()) {
-            parts.add(label.replace("%name%", f.label()) + (on(f) ? on : off));
+            String state = plugin.messages().raw(on(f) ? "settings-hover.enabled" : "settings-hover.disabled");
+            lines.add(plugin.messages().raw("settings-hover.line").replace("%feature%", f.label()).replace("%state%", state));
         }
-        return String.join(plugin.messages().raw("toggle-separator"), parts);
+        return String.join("<newline>", lines);
     }
 }

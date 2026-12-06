@@ -9,19 +9,18 @@ package dev.simplegiveaway.command;
 import dev.simplegiveaway.SimpleGiveawayPlugin;
 import dev.simplegiveaway.api.GiveawayEvents;
 import dev.simplegiveaway.effects.SettingsManager;
-import dev.simplegiveaway.effects.ToggleManager;
+import dev.simplegiveaway.display.SettingsGui;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
 import java.util.List;
 
 /**
- * The win/lose effect commands (admin only):
- *   /giveaway toggles                          what's enabled and disabled
- *   /giveaway enable|disable <option>          win-sound, lose-sound, win-particle, lose-particle,
- *                                              win-effects, lose-effects, fireworks
- *   /giveaway set <option> <value> [level]     pick the sound, particle or effect
- * enable / disable / set are hard-locked while a giveaway, test or wheel is active.
+ * The wheel settings commands (admin only):
+ *   /giveaway settings                         menu: lime dye = on, red dye = off, for each feature
+ *   /giveaway set <option> <value> [level]     pick the win/lose sound, particle or effect
+ * Both are hard-locked while a giveaway, test or wheel is active.
  * Every change fires GiveawayEvents.SettingChange, which the SettingsListener handles.
  */
 final class EffectsCommands {
@@ -34,14 +33,13 @@ final class EffectsCommands {
     /** Returns true if it handled the subcommand. */
     boolean handle(CommandSender sender, String sub, String[] args) {
         switch (sub) {
-            case "toggles" -> {
+            case "settings" -> {
                 if (allowed(sender)) {
-                    showToggles(sender);
-                }
-            }
-            case "enable", "disable" -> {
-                if (allowed(sender) && unlocked(sender)) {
-                    toggle(sender, sub.equals("enable"), args);
+                    if (sender instanceof Player player) {
+                        SettingsGui.open(plugin, player);
+                    } else {
+                        plugin.messages().send(sender, "players-only");
+                    }
                 }
             }
             case "set" -> {
@@ -66,7 +64,7 @@ final class EffectsCommands {
 
     /**
      * Hard lock: settings can only change when no wheel is active. Blocked from the moment a giveaway or
-     * test starts until the wheel is gone and the winning sequence has ended. /giveaway toggles still works.
+     * test starts until the wheel is gone and the winning sequence has ended.
      */
     private boolean unlocked(CommandSender sender) {
         if (plugin.sessions().running() || plugin.locks().busy() || plugin.winSequence().running()) {
@@ -74,28 +72,6 @@ final class EffectsCommands {
             return false;
         }
         return true;
-    }
-
-    private void showToggles(CommandSender sender) {
-        String text = plugin.messages().raw("toggle-list").replace("%toggles%", plugin.toggles().summary());
-        sender.sendMessage(plugin.messages().parse(text));
-    }
-
-    private void toggle(CommandSender sender, boolean on, String[] args) {
-        if (args.length == 0) {
-            showToggles(sender);
-            plugin.messages().send(sender, "usage", "usage", "/giveaway " + (on ? "enable" : "disable") + " <"
-                    + String.join("|", plugin.toggles().keys()) + ">");
-            return;
-        }
-        ToggleManager.Feature f = ToggleManager.Feature.parse(args[0]);
-        if (f == null) {
-            plugin.messages().send(sender, "toggle-unknown", "feature", args[0], "features", String.join(", ", plugin.toggles().keys()));
-            return;
-        }
-        plugin.toggles().set(f, on);
-        plugin.messages().send(sender, on ? "toggle-enabled" : "toggle-disabled", "feature", f.label());
-        Bukkit.getPluginManager().callEvent(new GiveawayEvents.SettingChange(f.key(), on ? "enabled" : "disabled", sender.getName()));
     }
 
     private void set(CommandSender sender, String[] args) {
@@ -127,7 +103,6 @@ final class EffectsCommands {
             return List.of();
         }
         return switch (sub) {
-            case "enable", "disable" -> args.length == 2 ? plugin.toggles().keys() : List.of();
             case "set" -> {
                 if (args.length == 2) {
                     yield SettingsManager.SETTINGS;
@@ -138,7 +113,7 @@ final class EffectsCommands {
                 }
                 yield args.length == 4 && setting.endsWith("effects") ? List.of("1", "2", "3") : List.of();
             }
-            case "toggles" -> List.of();
+            case "settings" -> List.of();
             default -> null;
         };
     }

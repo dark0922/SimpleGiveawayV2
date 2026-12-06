@@ -28,6 +28,7 @@ import dev.simplegiveaway.integrations.DiscordManager;
 import dev.simplegiveaway.integrations.UpdateChecker;
 import dev.simplegiveaway.listeners.ConnectionListener;
 import dev.simplegiveaway.listeners.ProtectionListener;
+import dev.simplegiveaway.listeners.SettingsGuiListener;
 import dev.simplegiveaway.listeners.SettingsListener;
 import dev.simplegiveaway.players.EntryManager;
 import dev.simplegiveaway.players.RoleManager;
@@ -121,6 +122,7 @@ public final class SimpleGiveawayPlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new ConnectionListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ProtectionListener(this), this);
         Bukkit.getPluginManager().registerEvents(new SettingsListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new SettingsGuiListener(), this);
         updates.start();
 
         getLogger().info("Simple Giveaway " + getPluginMeta().getVersion() + " by dark0922 ready. Center pieces: "

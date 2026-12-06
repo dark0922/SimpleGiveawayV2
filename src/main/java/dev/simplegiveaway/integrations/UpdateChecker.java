@@ -81,7 +81,7 @@ public final class UpdateChecker {
             if (compare(remote, current) <= 0) {
                 upToDate = true;
                 latest = null;
-                plugin.getLogger().info("Simple Giveaway is up to date (" + current + ")");
+                plugin.getLogger().info("Plugin is up to date (" + current + ") Giveaway Ready ✔");
                 return;
             }
             Matcher url = URL.matcher(res.body());
@@ -105,18 +105,25 @@ public final class UpdateChecker {
     }
 
     /**
-     * The update line under "System Ready" when an admin joins: "up to date" or the download link.
-     * Nothing if the check hasn't finished yet or there's no release.
+     * The admin join line. Returns true if it sent one:
+     *   up to date -> "Plugin is up to date (2.0.1) Giveaway Ready ✔"
+     *   outdated   -> the update line with the download link
+     * Returns false if the check hasn't finished yet / no release, so the normal System Ready line is used.
      */
-    public void status(Player p) {
+    public boolean status(Player p) {
         if (!enabled() || !plugin.getConfig().getBoolean("update-checker.notify-admins", true) || !plugin.roles().isAdmin(p)) {
-            return;
+            return false;
         }
         if (latest != null) {
             notify(p);
-        } else if (upToDate) {
-            plugin.messages().send(p, "staff.up-to-date", "current", clean(plugin.getPluginMeta().getVersion()));
+            return true;
         }
+        if (upToDate) {
+            String raw = plugin.messages().raw("staff.ready-up-to-date").replace("%settings%", settingsButton());
+            p.sendMessage(plugin.messages().parse(raw, "current", clean(plugin.getPluginMeta().getVersion())));
+            return true;
+        }
+        return false;
     }
 
     /** Tells an admin about the update (called on join and when a new version is first found). */
@@ -129,8 +136,14 @@ public final class UpdateChecker {
             return;
         }
         // the link goes inside a click tag, so it is filled in as text (it always comes from github.com)
-        String raw = plugin.messages().raw("update-available").replace("%url%", downloadUrl.replace("'", ""));
+        String raw = plugin.messages().raw("update-available").replace("%url%", downloadUrl.replace("'", ""))
+                .replace("%settings%", settingsButton());
         p.sendMessage(plugin.messages().parse(raw, "latest", latest, "current", clean(plugin.getPluginMeta().getVersion())));
+    }
+
+    /** The [Settings] button: hover shows what's enabled/disabled, click opens /giveaway settings. */
+    private String settingsButton() {
+        return plugin.messages().raw("settings-button").replace("%list%", plugin.toggles().hoverList());
     }
 
     private static String clean(String v) {

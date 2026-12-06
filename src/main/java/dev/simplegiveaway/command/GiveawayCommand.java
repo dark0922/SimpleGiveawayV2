@@ -281,7 +281,7 @@ public final class GiveawayCommand implements TabExecutor {
                 subs.add("history");
             }
             if (roles.isAdmin(sender)) {
-                subs.addAll(List.of("toggles", "enable", "disable", "set", "reload", "discord"));
+                subs.addAll(List.of("settings", "set", "reload", "discord"));
             }
             return filter(subs, args[0], true);
         }

@@ -278,10 +278,11 @@ public final class SequenceManager {
             String report = "Wheel: " + wheel.describe() + " | " + all.size() + " entrants";
             plugin.getLogger().info(report);
             if (s.test()) {
-                plugin.messages().sendAll(audience(), "test-report", "report", report);
-                String toggles = plugin.messages().raw("test-toggles").replace("%toggles%", plugin.toggles().summary());
+                // the [Settings] button: hover = what's enabled/disabled, click = open the menu (view-only during the spin)
+                String line = plugin.messages().raw("test-report")
+                        .replace("%settings%", plugin.messages().raw("settings-button").replace("%list%", plugin.toggles().hoverList()));
                 for (Player p : audience()) {
-                    p.sendMessage(plugin.messages().parse(toggles));
+                    p.sendMessage(plugin.messages().parse(line, "report", report));
                 }
                 plugin.messages().sendAll(audience(), "spinning");
             } else {

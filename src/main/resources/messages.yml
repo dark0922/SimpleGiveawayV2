@@ -10,7 +10,7 @@ prefix: "<gray>[<aqua>Giveaway</aqua>]</gray> "
 # ---------------------------------------------------------------- staff / system
 staff:
   system-ready: "<prefix><green>System Ready.</green> <white>Ready for Giveaway!"
-  up-to-date: "<prefix><green>Plugin is up to date</green> <gray>(<current>)"
+  ready-up-to-date: "<prefix><green>Plugin is up to date</green> <gray>(<current>)</gray> <white>Giveaway Ready</white> <green>✔</green> %settings%"
   in-progress: "<prefix><yellow>Giveaway in progress:</yellow> <white><phase></white><gray>, </gray><white><count></white><gray> entries, host </gray><white><host>"
 
 abort:
@@ -66,11 +66,15 @@ status-entries: "<prefix><gray>Entrants: <white><names>"
 # ---------------------------------------------------------------- test spins
 test-started: "<prefix><gray>Test spin with <white><count></white> fake entries (<white><forced></white>). Only you see it."
 test-busy: "<prefix><red>A test spin is already running. Wait for it to finish."
-test-report: "<prefix><gray><report>"
+test-report: "<prefix><gray><report> %settings%"
+# %list% = one line per feature, built from settings-hover below
+settings-button: "<click:run_command:'/giveaway settings'><hover:show_text:'<gold>Current settings<newline>%list%<newline><newline><yellow>Click to open'><aqua>[Settings]</aqua></hover></click>"
+settings-hover:
+  line: "<gray>%feature%: %state%"
+  enabled: "<green>Enabled</green>"
+  disabled: "<red>Disabled</red>"
 test-winner: "<prefix><gray>Test winner: <white><winner></white> (a fake player, nothing to hand out)."
 test-effects: "<prefix><gray>Previewing the win effect, then the lose effect on you."
-# %toggles% = the list built from toggle-label / toggle-state-* below
-test-toggles: "<prefix>%toggles%"
 test-cancelled: "<prefix><red>Test spin cancelled."
 beam-list: "<prefix><gray>Beam: <aqua><current></aqua> (<count> library beams). Use <aqua>/giveaway beam <name></aqua> or <aqua>random</aqua>. Tab shows them."
 beam-unknown: "<prefix><red>Unknown beam '<beam>'. Press Tab after /giveaway beam to browse them."
@@ -81,20 +85,24 @@ block-set: "<prefix><green>Center piece set to <aqua><block></aqua> until the ne
 
 # ---------------------------------------------------------------- admin
 reloaded: "<prefix><green>Config reloaded."
-toggle-enabled: "<prefix><white><feature></white> <green>Enabled</green><gray>. Saved."
-toggle-disabled: "<prefix><white><feature></white> <red>Disabled</red><gray>. Saved."
-toggle-unknown: "<prefix><red>Unknown feature '<feature>'. Options: <white><features>"
-toggle-list: "<prefix>%toggles%"
+settings-gui:
+  title: "<dark_gray>Giveaway Settings"
+  name-on: "<green><bold>%feature%</bold>"
+  name-off: "<red><bold>%feature%</bold>"
+  status-on: "<gray>Status: <green>Enabled"
+  status-off: "<gray>Status: <red>Disabled"
+  current: "<gray>Current: <white>%value%"
+  change: "<gray>Change: <aqua>/giveaway set %setting% \\<value>"
+  click-off: "<yellow>Click to turn off"
+  click-on: "<yellow>Click to turn on"
+  locked: "<red>View only while a wheel is active"
+settings-view-only: "<prefix><yellow>View only: settings can't be changed while a giveaway or wheel is active."
 settings-locked: "<prefix><red>You can't change giveaway settings while a giveaway or wheel is active. Try again when it's finished."
 set-done: "<prefix><white><setting></white> <gray>set to</gray> <aqua><value></aqua><gray>. Saved."
 set-current: "<prefix><white><setting></white> <gray>is</gray> <aqua><value></aqua><gray>. Change it with /giveaway set <setting> <value>."
 set-invalid: "<prefix><red>'<value>' isn't a valid <setting>. Press Tab to see the options."
 setting-changed-staff: "<prefix><gray><player> changed <white><setting></white> to <aqua><value></aqua>."
 set-unknown: "<prefix><red>Unknown setting '<setting>'. Options: <white><settings>"
-toggle-label: "<gray>%name%: "
-toggle-state-enabled: "<green>Enabled</green>"
-toggle-state-disabled: "<red>Disabled</red>"
-toggle-separator: "<dark_gray>, "
 reload-blocked: "<prefix><red>Can't reload while a giveaway is running or a wheel is spinning."
 reload-failed: "<prefix><red>Reload cancelled: <error>. Your last working settings are still active."
 reload-warning: "<prefix><yellow><warning>"
@@ -107,7 +115,7 @@ discord-test-failed: "<prefix><red>Discord test failed. Check the webhook link i
 
 # ---------------------------------------------------------------- update checker (admins only)
 # %url% is the release page on GitHub
-update-available: "<prefix><yellow>Update available: <white><current></white> → <green><latest></green></yellow> <click:open_url:'%url%'><hover:show_text:'<gray>Open the download page'><aqua><bold>[Click to download]</bold></aqua></hover></click>"
+update-available: "<prefix><yellow>Update available: <white><current></white> → <green><latest></green></yellow> <click:open_url:'%url%'><hover:show_text:'<gray>Open the download page'><aqua><bold>[Click to download]</bold></aqua></hover></click> <white>Giveaway Ready</white> <green>✔</green> %settings%"
 
 # ---------------------------------------------------------------- general
 no-permission: "<prefix><red>You don't have permission to do that."
@@ -120,7 +128,7 @@ usage: "<prefix><gray>Usage: <aqua><usage>"
 # click: run = runs the command when clicked, suggest = fills it into chat so you can finish typing it.
 # In "line", %action% and %fill% are filled in from each command below.
 help-menu:
-  version: 3                      # don't change: lets updates refresh this menu with new commands
+  version: 4                      # don't change: lets updates refresh this menu with new commands
   per-page: 7
   header: "<dark_gray><strikethrough>        </strikethrough></dark_gray> <aqua><bold>Giveaway Help</bold></aqua> <gray>(<page>/<pages>)</gray> <dark_gray><strikethrough>        </strikethrough>"
   section: "<yellow><bold><name></bold>"
@@ -156,10 +164,8 @@ help-menu:
     - {section: test, usage: "/gtest [entries] [beam/center]", fill: "/gtest 10", click: suggest, description: "Test spin, only you see it"}
     - {section: test, usage: "/giveaway beam [name]", fill: "/giveaway beam ", click: suggest, description: "Force a beam (or random)"}
     - {section: test, usage: "/giveaway block [name]", fill: "/giveaway block ", click: suggest, description: "Force a center piece, see the odds"}
-    # Giveaway Utilities (win/lose sound, particle, effect, fireworks)
-    - {section: effects, usage: "/giveaway toggles", click: run, description: "See what's enabled and disabled"}
-    - {section: effects, usage: "/giveaway enable [option]", fill: "/giveaway enable ", click: suggest, description: "Turn a sound, particle, effect or fireworks on"}
-    - {section: effects, usage: "/giveaway disable [option]", fill: "/giveaway disable ", click: suggest, description: "Turn a sound, particle, effect or fireworks off"}
+    # Giveaway Utilities
+    - {section: effects, usage: "/giveaway settings", click: run, description: "Turn wheel features on/off (menu)"}
     - {section: effects, usage: "/giveaway set [option] [value]", fill: "/giveaway set ", click: suggest, description: "Pick the win/lose sound, particle or effect"}
     # Admin
     - {section: admin, usage: "/giveaway reload", click: suggest, description: "Reload all config files"}

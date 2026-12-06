@@ -4,7 +4,7 @@
 
 **A manual giveaway plugin for Paper with a spinning wheel of player heads.**
 
-![Version](https://img.shields.io/badge/Version-2.0.0-purple) ![Paper](https://img.shields.io/badge/Paper-26.2-blue) ![Java](https://img.shields.io/badge/Java-25-orange) ![Bedrock](https://img.shields.io/badge/Bedrock-supported-green) ![Author](https://img.shields.io/badge/By-dark0922-lightgrey)
+![Version](https://img.shields.io/badge/Version-2.0.1-purple) ![Paper](https://img.shields.io/badge/Paper-26.2-blue) ![Java](https://img.shields.io/badge/Java-25-orange) ![Bedrock](https://img.shields.io/badge/Bedrock-supported-green) ![Author](https://img.shields.io/badge/By-dark0922-lightgrey)
 
 </div>
 
@@ -98,20 +98,18 @@ entries close, a giant wheel of player heads spins in the sky and lands on the w
 
 | Command | Description |
 | --- | --- |
-| `/gtest [entries] [beam/center]` | Test spin only you can see; the report shows what's enabled |
+| `/gtest [entries] [beam/center]` | Test spin; only you get its messages |
 | `/giveaway beam [name]` | Force a beam |
 | `/giveaway block [name]` | Force a center piece and see the odds |
 
-**Giveaway Utilities** (`giveaway.admin`): win/lose sound, particle, effect and fireworks
+**Giveaway Utilities** (`giveaway.admin`)
 
 | Command | Description |
 | --- | --- |
-| `/giveaway toggles` | See what's enabled and disabled |
-| `/giveaway enable <option>` | Turn on `win-sound`, `lose-sound`, `win-particle`, `lose-particle`, `win-effects`, `lose-effects` or `fireworks` |
-| `/giveaway disable <option>` | Turn one of those off |
+| `/giveaway settings` | Menu to turn each wheel feature on (lime dye) or off (red dye): win/lose sound, win/lose particle, win/lose effects, fireworks |
 | `/giveaway set <option> <value> [level]` | Pick the win/lose sound, particle or Minecraft effect (one of each) |
 
-Enable, disable and set are locked while a giveaway, test or wheel is active.
+While a giveaway, test or wheel is active, `/giveaway settings` opens view-only and `/giveaway set` is locked.
 
 **Admin** (`giveaway.admin`)
 
@@ -135,9 +133,9 @@ Enable, disable and set are locked while a giveaway, test or wheel is active.
 
 ## 📦 Installation
 
-1. Download `SimpleGiveaway-2.0.0.jar`.
+1. Download `SimpleGiveaway-2.0.1.jar`.
 2. Stop your server and put the jar in your `plugins` folder.
-3. Start the server. The console shows `Simple Giveaway 2.0.0 by dark0922 ready.`
+3. Start the server. The console shows `Plugin is up to date (2.0.1) Giveaway Ready ✔`
 
 **Coming from V1?** Remove the V1 jar first, since the two can't run together. Your old `config.yml`
 is backed up automatically and a fresh V2 config is created.

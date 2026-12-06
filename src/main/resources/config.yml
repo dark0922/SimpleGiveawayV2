@@ -103,8 +103,7 @@ center-pieces:
     hop-sound: entity.guardian.attack
     lock-sound: entity.elder_guardian.curse
 
-# On/off switches. Change them in game with /giveaway enable|disable <name>, or /giveaway toggles to see them.
-# /gtest shows the current settings in its report.
+# On/off switches. Change them in game with /giveaway settings (lime dye = on, red dye = off).
 toggles:
   win-sound: true                 # the winner's sound
   lose-sound: true                # everyone else's sound

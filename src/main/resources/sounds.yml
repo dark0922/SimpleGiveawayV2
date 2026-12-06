@@ -34,6 +34,14 @@ sounds:
     sound: entity.wolf.whine
     volume: 1.0
     pitch: 1.0
+  settings-on:      # /giveaway settings: a feature turned on (higher click)
+    sound: ui.button.click
+    volume: 1.0
+    pitch: 1.4
+  settings-off:     # /giveaway settings: a feature turned off (lower click)
+    sound: ui.button.click
+    volume: 1.0
+    pitch: 0.8
   host-fanfare:     # the host, when the winner is announced
     sound: ui.toast.challenge_complete
     volume: 1.0
